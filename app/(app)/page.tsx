@@ -17,7 +17,7 @@ export default function DashboardPage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">대시보드</h1>
-          <p className="text-xs text-slate-500">'오늘 무엇을 할까'의 답을 한 화면에서.</p>
+          <p className="text-xs text-slate-500">'오늘 무엇을 할까'에 대한 답을 한 화면에서 확인합니다.</p>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -38,9 +38,9 @@ export default function DashboardPage() {
       <div className="p-8 space-y-6">
         <section className="flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900">좋은 아침이야, 영업님</h2>
+            <h2 className="text-2xl font-bold text-slate-900">좋은 아침입니다, 영업님</h2>
             <p className="text-sm text-slate-600 mt-1">
-              오늘 처리할 액션이 <span className="font-bold text-indigo-700">12건</span> 있어. 즉시 처리 권장 3건부터 함께 살펴봐.
+              오늘 처리할 액션이 <span className="font-bold text-indigo-700">12건</span> 있습니다. 즉시 처리 권장 3건부터 확인해주세요.
             </p>
           </div>
           <div className="text-right text-xs text-slate-500">
@@ -66,21 +66,21 @@ export default function DashboardPage() {
                 color: "bg-rose-500",
                 border: "border-rose-200",
                 title: "(주)한빛소프트 — 후속 통화",
-                desc: "제안서 발송 후 14일 무응답. 위험 단계 진입 전 마지막 시점.",
+                desc: "제안서 발송 후 14일 무응답 상태입니다. 위험 단계 진입 전 마지막 시점입니다.",
                 href: "/companies/c1",
               },
               {
                 color: "bg-amber-500",
                 border: "border-amber-200",
                 title: "멋쟁이사자처럼 — 견적 컨펌 메일",
-                desc: "오늘 마감. 컨펌 받지 못하면 다음 주로 미뤄짐.",
+                desc: "오늘 마감입니다. 컨펌 받지 못하면 다음 주로 미뤄집니다.",
                 href: "/companies/c3",
               },
               {
                 color: "bg-amber-500",
                 border: "border-amber-200",
                 title: "쿠팡브랜드솔루션 — 4/30 중간 보고 자료",
-                desc: "진행중 딜의 중간 보고 마감 임박. 자료 송부 필요.",
+                desc: "진행중 딜의 중간 보고 마감이 임박했습니다. 자료 송부가 필요합니다.",
                 href: "/companies/c2",
               },
             ].map((card, i) => (
@@ -124,10 +124,10 @@ export default function DashboardPage() {
             <div className="bg-slate-50 border border-slate-100 rounded-lg p-3 mb-3">
               <p className="text-xs text-slate-600 leading-relaxed">
                 이번 달 매출 추세가 전월 대비{" "}
-                <span className="font-bold text-rose-700">12% 둔화</span>되고 있어. 신규 리드 유입은{" "}
+                <span className="font-bold text-rose-700">12% 둔화</span>되고 있습니다. 신규 리드 유입은{" "}
                 <span className="font-bold text-emerald-700">+25%</span>로 양호하지만,{" "}
-                <span className="font-bold">제안 → 계약 전환율이 11% → 7%</span>로 떨어졌음. 제안 단계에서의{" "}
-                <span className="font-bold">후속 활동 강화</span> 권장.
+                <span className="font-bold">제안 → 계약 전환율이 11% → 7%</span>로 떨어졌습니다. 제안 단계에서의{" "}
+                <span className="font-bold">후속 활동 강화</span>를 권장드립니다.
               </p>
             </div>
 
@@ -169,8 +169,8 @@ export default function DashboardPage() {
             <div className="bg-slate-50 border border-slate-100 rounded-lg p-3 mb-3">
               <p className="text-xs text-slate-600 leading-relaxed">
                 지난 4주간 '미팅 후 후속 조치'가 평균{" "}
-                <span className="font-bold text-rose-700">3.2일</span>이 걸렸어. 업계 권장은{" "}
-                <span className="font-bold">24시간 이내</span>. 후속 자동 알림 또는 미팅 직후 5분 룰 도입 검토.
+                <span className="font-bold text-rose-700">3.2일</span>이 걸렸습니다. 업계 권장은{" "}
+                <span className="font-bold">24시간 이내</span>입니다. 후속 자동 알림 또는 미팅 직후 5분 룰 도입을 검토해주세요.
               </p>
             </div>
 
@@ -291,7 +291,7 @@ export default function DashboardPage() {
         }
       >
         <p className="text-sm text-slate-600">
-          activities 테이블에 '다음 액션'으로 등록됐어. 일정에서 알림을 받게 됨.
+          activities 테이블에 '다음 액션'으로 등록되었습니다. 일정에서 알림을 받게 됩니다.
         </p>
       </Modal>
     </>

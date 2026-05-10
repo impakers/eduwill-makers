@@ -45,7 +45,7 @@ export default function CompanyDetailPage({
   if (!company) {
     return (
       <div className="p-8">
-        <p className="text-sm text-slate-500">기업을 찾을 수 없어.</p>
+        <p className="text-sm text-slate-500">기업을 찾을 수 없습니다.</p>
         <Link href="/companies" className="text-indigo-600 hover:underline text-sm">
           ← 목록으로
         </Link>
@@ -134,14 +134,14 @@ export default function CompanyDetailPage({
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="text-sm font-semibold text-amber-900 flex items-center gap-2">
-                  🤖 다음 액션 추천
+                  다음 액션 추천
                   <span className="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">
                     AI
                   </span>
                 </div>
                 <div className="mt-2 text-sm text-slate-800">
-                  제안서 발송 후 14일째 응답 없음. 의사결정 기간이 일반적으로 7~10일임을 고려할 때{" "}
-                  <span className="font-medium">4/29 안에 후속 통화</span> 권장.
+                  제안서 발송 후 14일째 응답이 없습니다. 의사결정 기간이 일반적으로 7~10일임을 고려할 때{" "}
+                  <span className="font-medium">4/29 안에 후속 통화</span>를 권장드립니다.
                 </div>
                 <div className="mt-1 text-xs text-amber-700">
                   근거: activities #142 (2026-04-15 제안서 발송), 이후 활동 없음
@@ -160,7 +160,6 @@ export default function CompanyDetailPage({
                 >
                   수정
                 </button>
-                <button className="px-3 py-1.5 text-xs text-slate-600 hover:text-slate-800">무시</button>
               </div>
             </div>
           </section>
@@ -174,7 +173,7 @@ export default function CompanyDetailPage({
             </span>
           </div>
           {cDeals.length === 0 ? (
-            <div className="px-5 py-6 text-sm text-slate-500 text-center">진행 중인 딜 없음</div>
+            <div className="px-5 py-6 text-sm text-slate-500 text-center">진행 중인 딜이 없습니다.</div>
           ) : (
             <table className="w-full text-sm">
               <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
@@ -217,7 +216,7 @@ export default function CompanyDetailPage({
           </div>
           <ul className="divide-y divide-slate-100">
             {cActs.length === 0 ? (
-              <li className="px-5 py-6 text-sm text-slate-500 text-center">활동 이력 없음</li>
+              <li className="px-5 py-6 text-sm text-slate-500 text-center">활동 이력이 없습니다.</li>
             ) : (
               cActs.map((a) => (
                 <li key={a.id} className="px-5 py-3 flex gap-4">
@@ -250,7 +249,7 @@ export default function CompanyDetailPage({
       <Modal
         open={openApply}
         onClose={() => setOpenApply(false)}
-        title="✅ 활동에 추가됨"
+        title="활동에 추가됨"
         width={420}
         footer={
           <button
@@ -261,7 +260,7 @@ export default function CompanyDetailPage({
           </button>
         }
       >
-        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록됐어.</p>
+        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록되었습니다.</p>
       </Modal>
 
       <Modal

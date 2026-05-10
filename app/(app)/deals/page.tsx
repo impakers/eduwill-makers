@@ -7,14 +7,14 @@ import Modal from "@/components/Modal";
 type Card = { name: string; company: string; amount: string; signal: string; signalTone: "rose" | "amber" | "emerald" | "slate" };
 
 const proposalCards: Card[] = [
-  { name: "2026-04 SNS 광고 3개월", company: "(주)한빛소프트", amount: "1.2억", signal: "⚠ 14일 무응답", signalTone: "rose" },
+  { name: "2026-04 SNS 광고 3개월", company: "(주)한빛소프트", amount: "1.2억", signal: "14일 무응답", signalTone: "rose" },
   { name: "SNS 광고 패키지", company: "멋쟁이사자처럼", amount: "0.8억", signal: "D-1", signalTone: "amber" },
-  { name: "교육 콘텐츠 패키지", company: "해리포터에듀", amount: "0.8억", signal: "⚠ 21일 정체", signalTone: "rose" },
+  { name: "교육 콘텐츠 패키지", company: "해리포터에듀", amount: "0.8억", signal: "21일 정체", signalTone: "rose" },
 ];
 
 const negotiationCards: Card[] = [
-  { name: "콘텐츠 마케팅 6개월", company: "제로카페", amount: "0.6억", signal: "▲ 양호", signalTone: "emerald" },
-  { name: "퍼포먼스 광고", company: "텀블벅스튜디오", amount: "1.1억", signal: "— 보통", signalTone: "amber" },
+  { name: "콘텐츠 마케팅 6개월", company: "제로카페", amount: "0.6억", signal: "양호", signalTone: "emerald" },
+  { name: "퍼포먼스 광고", company: "텀블벅스튜디오", amount: "1.1억", signal: "보통", signalTone: "amber" },
 ];
 
 const activeCards: Card[] = [
@@ -35,7 +35,7 @@ export default function DealsPage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">딜</h1>
-          <p className="text-xs text-slate-500">진행중·완료·실패 딜을 한눈에. 단계 변경은 카드를 클릭.</p>
+          <p className="text-xs text-slate-500">진행중·완료·실패 딜을 한눈에 확인합니다. 단계 변경은 카드를 클릭하세요.</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex bg-slate-100 rounded-md text-xs p-0.5">
@@ -162,7 +162,9 @@ export default function DealsPage() {
             </select>
           </div>
           <div className="bg-amber-50 border border-amber-200 rounded p-3 text-xs text-slate-700">
-            🤖 AI 분석: 제안 후 14일 무응답으로 '위험 신호' 상태. 4/29까지 후속 통화 권장.
+            <span className="font-semibold text-amber-900">AI 분석</span>
+            <span className="text-slate-500"> · </span>
+            제안 후 14일 무응답으로 '위험 신호' 상태입니다. 4/29까지 후속 통화를 권장드립니다.
           </div>
         </div>
       </Modal>

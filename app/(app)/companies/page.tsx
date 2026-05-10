@@ -14,7 +14,7 @@ export default function CompaniesPage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">고객 기업</h1>
-          <p className="text-xs text-slate-500">우리와 거래 중이거나 거래 가능성이 있는 모든 기업</p>
+          <p className="text-xs text-slate-500">거래 중이거나 거래 가능성이 있는 모든 기업입니다.</p>
         </div>
         <button
           onClick={() => setOpenNew(true)}

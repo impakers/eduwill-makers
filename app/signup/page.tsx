@@ -12,13 +12,8 @@ export default function SignupPage() {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
       <div className="w-[420px] bg-white border border-slate-200 rounded-lg shadow-sm p-8">
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2">
-            <span className="w-8 h-8 bg-indigo-500 rounded-md flex items-center justify-center text-white text-sm font-black">
-              M
-            </span>
-            <span className="text-lg font-bold text-slate-900">Makers</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-1.5">회원가입</p>
+          <div className="text-lg font-bold text-slate-900">Makers</div>
+          <p className="text-xs text-slate-500 mt-1">회원가입</p>
         </div>
 
         <form
@@ -41,7 +36,7 @@ export default function SignupPage() {
               className="w-full px-3 py-2 border border-slate-300 rounded-md text-sm"
             />
             <p className="text-[11px] text-slate-500 mt-1">
-              회사 도메인 메일만 가입 가능. 외부 도메인은 거부됨.
+              회사 도메인 메일만 가입 가능합니다. 외부 도메인은 거부됩니다.
             </p>
           </div>
           <div>
@@ -65,7 +60,7 @@ export default function SignupPage() {
         </form>
 
         <div className="text-center mt-4 text-xs text-slate-500">
-          이미 계정이 있어?{" "}
+          이미 계정이 있으신가요?{" "}
           <Link href="/login" className="hover:underline text-indigo-600">
             로그인
           </Link>
@@ -75,7 +70,7 @@ export default function SignupPage() {
       <Modal
         open={done}
         onClose={() => setDone(false)}
-        title="📧 확인 메일 발송"
+        title="확인 메일 발송"
         width={420}
         footer={
           <button
@@ -87,7 +82,7 @@ export default function SignupPage() {
         }
       >
         <p className="text-sm text-slate-600">
-          가입 확인 메일을 보냈어. 메일의 링크를 누른 뒤 로그인하면 돼.
+          가입 확인 메일을 발송했습니다. 메일의 링크를 누르신 뒤 로그인해주세요.
         </p>
       </Modal>
     </div>

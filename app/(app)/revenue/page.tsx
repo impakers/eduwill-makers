@@ -16,7 +16,7 @@ const monthBars = [
 ];
 
 const upcoming = [
-  { co: "멋쟁이사자처럼", name: "SNS 광고 패키지", amount: "0.8억", due: "D-1", dueTone: "rose", ai: "⚠ 컨펌 필요", aiTone: "amber" },
+  { co: "멋쟁이사자처럼", name: "SNS 광고 패키지", amount: "0.8억", due: "D-1", dueTone: "rose", ai: "컨펌 필요", aiTone: "amber" },
   { co: "(주)한빛소프트", name: "3개월 SNS 광고", amount: "1.2억", due: "D-3", dueTone: "rose", ai: "▼ 위험", aiTone: "rose" },
   { co: "제로카페", name: "콘텐츠 마케팅", amount: "0.6억", due: "D-7", dueTone: "amber", ai: "▲ 양호", aiTone: "emerald" },
   { co: "쿠팡브랜드솔루션", name: "통합 캠페인", amount: "4.5억", due: "D-14", dueTone: "slate", ai: "▲ 매우 양호", aiTone: "emerald" },
@@ -38,7 +38,7 @@ export default function RevenuePage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">매출 분석</h1>
-          <p className="text-xs text-slate-500">AI가 매출 패턴을 분석해 위험 신호와 기회를 알려줘.</p>
+          <p className="text-xs text-slate-500">AI가 매출 패턴을 분석해 위험 신호와 기회를 알려드립니다.</p>
         </div>
         <div className="flex items-center gap-2">
           <select className="px-3 py-1.5 text-sm border border-slate-300 rounded-md">
@@ -50,7 +50,7 @@ export default function RevenuePage() {
             onClick={() => alert("AI 재분석 중... (샘플 화면)")}
             className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
           >
-            🔄 AI 재분석
+            AI 재분석
           </button>
         </div>
       </header>
@@ -59,7 +59,7 @@ export default function RevenuePage() {
         <section className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-200 rounded-xl p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              💡 AI 매출 인사이트
+              AI 매출 인사이트
               <span className="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded font-medium">
                 AI
               </span>
@@ -68,29 +68,29 @@ export default function RevenuePage() {
           </div>
 
           <p className="text-sm text-slate-700 leading-relaxed mb-5">
-            이번 달 매출 추세는 전월 대비 <span className="font-bold text-rose-700">12% 둔화</span> 중. 신규 리드 유입은{" "}
+            이번 달 매출 추세는 전월 대비 <span className="font-bold text-rose-700">12% 둔화</span>되고 있습니다. 신규 리드 유입은{" "}
             <span className="font-bold text-emerald-700">+25%</span>로 늘었지만, 제안 → 계약 전환율이{" "}
-            <span className="font-bold text-rose-700">11% → 7%</span>로 떨어진 게 핵심 원인. 제안 단계에서 평균 후속 활동이{" "}
-            <span className="font-bold">2주에 0.3건</span>으로 매우 부족.
+            <span className="font-bold text-rose-700">11% → 7%</span>로 떨어진 것이 핵심 원인입니다. 제안 단계에서 평균 후속 활동이{" "}
+            <span className="font-bold">2주에 0.3건</span>으로 매우 부족한 상황입니다.
           </p>
 
           <div className="grid grid-cols-3 gap-3">
             <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
-              <div className="text-xs font-semibold text-rose-700 mb-1">⚠ 위험 신호 2개</div>
+              <div className="text-xs font-semibold text-rose-700 mb-1">위험 신호 2개</div>
               <ul className="text-xs text-slate-700 space-y-1">
                 <li>· (주)한빛소프트 1.2억 — 14일 무응답</li>
                 <li>· 해리포터에듀 0.8억 — 3주 후속 없음</li>
               </ul>
             </div>
             <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
-              <div className="text-xs font-semibold text-emerald-700 mb-1">✨ 기회 2개</div>
+              <div className="text-xs font-semibold text-emerald-700 mb-1">기회 2개</div>
               <ul className="text-xs text-slate-700 space-y-1">
                 <li>· 쿠팡브랜드솔루션 — 추가 패키지 가능성</li>
                 <li>· 노을북스 — 갱신 시점 임박 (계약 종료 22일 후)</li>
               </ul>
             </div>
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
-              <div className="text-xs font-semibold text-amber-800 mb-1">🎯 권장 행동 1개</div>
+              <div className="text-xs font-semibold text-amber-800 mb-1">권장 행동 1개</div>
               <ul className="text-xs text-slate-700 space-y-1">
                 <li>· 제안 단계 9개 기업에 이번 주 후속 활동 일괄 수행</li>
                 <li className="text-slate-500">→ 예상 회복 매출 1.5~2억</li>
@@ -218,7 +218,7 @@ export default function RevenuePage() {
 
         <section className="bg-white border border-slate-200 rounded-xl p-5">
           <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
-            🎯 매출 회복 권장 액션
+            매출 회복 권장 액션
             <span className="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">
               AI
             </span>
@@ -232,7 +232,7 @@ export default function RevenuePage() {
                 <div className="font-medium text-slate-900">제안 단계 9개 기업에 이번 주 후속 활동 일괄 수행</div>
                 <div className="text-xs text-slate-600 mt-0.5">
                   예상 회복 매출{" "}
-                  <span className="font-bold text-emerald-700">+1.5~2억</span> · 5일 안에 시작 시 효과 가장 큼
+                  <span className="font-bold text-emerald-700">+1.5~2억</span> · 5일 안에 시작하시면 효과가 가장 큽니다.
                 </div>
               </div>
               <Link href="/actions" className="text-xs text-indigo-600 hover:underline whitespace-nowrap">
@@ -246,7 +246,7 @@ export default function RevenuePage() {
               <div className="flex-1">
                 <div className="font-medium text-slate-900">계약 종료 임박 기업 3곳에 갱신 제안</div>
                 <div className="text-xs text-slate-600 mt-0.5">
-                  노을북스(D-22) · 한진샐러드(D-31) · 제로카페(D-45) · 갱신 성공 시 약 2.5억
+                  노을북스(D-22) · 한진샐러드(D-31) · 제로카페(D-45) · 갱신 성공 시 약 2.5억 예상
                 </div>
               </div>
               <button
@@ -265,7 +265,7 @@ export default function RevenuePage() {
                   신규 리드 12개 중 '미팅 미진행' 5개 우선 미팅 잡기
                 </div>
                 <div className="text-xs text-slate-600 mt-0.5">
-                  평균 미팅→계약 전환 33%, 5건 중 1.5~2건 계약 가능성
+                  평균 미팅→계약 전환 33%, 5건 중 1.5~2건 계약 가능성이 있습니다.
                 </div>
               </div>
               <button
@@ -282,7 +282,7 @@ export default function RevenuePage() {
       <Modal
         open={openApply}
         onClose={() => setOpenApply(false)}
-        title="✅ 활동에 추가됨"
+        title="활동에 추가됨"
         width={420}
         footer={
           <button
@@ -293,7 +293,7 @@ export default function RevenuePage() {
           </button>
         }
       >
-        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록됐어.</p>
+        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록되었습니다.</p>
       </Modal>
     </>
   );

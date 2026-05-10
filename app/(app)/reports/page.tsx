@@ -11,7 +11,7 @@ export default function ReportsPage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">주간 리포트</h1>
-          <p className="text-xs text-slate-500">매주 월요일 9시, 슬랙·메일에 자동으로 발송.</p>
+          <p className="text-xs text-slate-500">매주 월요일 9시, 슬랙·메일로 자동 발송됩니다.</p>
         </div>
         <div className="flex items-center gap-2">
           <select className="px-3 py-1.5 text-sm border border-slate-300 rounded-md">
@@ -29,7 +29,7 @@ export default function ReportsPage() {
             onClick={() => alert("클립보드에 복사 완료 (샘플)")}
             className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
           >
-            📋 복사
+            클립보드 복사
           </button>
         </div>
       </header>
@@ -38,7 +38,7 @@ export default function ReportsPage() {
         <div className="col-span-2 space-y-6">
           <section className="bg-white border border-slate-200 rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-base font-bold text-slate-900">📊 주간 영업 요약</h2>
+              <h2 className="text-base font-bold text-slate-900">주간 영업 요약</h2>
               <span className="text-xs text-slate-500">2026-04-21 ~ 04-27</span>
             </div>
 
@@ -91,45 +91,36 @@ export default function ReportsPage() {
 
               <div>
                 <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">다음 주 우선 액션</h3>
-                <ul className="text-sm text-slate-700 space-y-1.5">
-                  <li className="flex items-start gap-2">
-                    <span className="text-rose-600 mt-0.5">▸</span>
-                    위험 기업 5곳 우선 접촉 (한빛 / 해리포터에듀 외 3곳)
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-amber-600 mt-0.5">▸</span>
-                    마감 임박 딜 3건 점검 (쿠팡 중간보고 / 멋사 컨펌 / 한빛 후속)
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-indigo-600 mt-0.5">▸</span>
-                    4월 신규 리드 5곳 첫 미팅 제안
-                  </li>
-                </ul>
+                <ol className="text-sm text-slate-700 space-y-1.5 list-decimal list-inside">
+                  <li>위험 기업 5곳 우선 접촉 (한빛 / 해리포터에듀 외 3곳)</li>
+                  <li>마감 임박 딜 3건 점검 (쿠팡 중간보고 / 멋사 컨펌 / 한빛 후속)</li>
+                  <li>4월 신규 리드 5곳 첫 미팅 제안</li>
+                </ol>
               </div>
             </div>
           </section>
 
           <section className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-200 rounded-xl p-5">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
-              🧠 AI 주간 분석
+              AI 주간 분석
               <span className="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded font-medium">AI</span>
             </h3>
             <div className="text-sm text-slate-700 leading-relaxed space-y-2">
               <p>
-                이번 주 신규 리드 유입(<span className="font-bold text-emerald-700">+25%</span>)은 좋지만 매출 추세는{" "}
-                <span className="font-bold text-rose-700">12% 둔화</span>됐어. 핵심 원인은{" "}
-                <span className="font-bold">제안 단계의 후속 활동 부족</span>.
+                이번 주 신규 리드 유입(<span className="font-bold text-emerald-700">+25%</span>)은 양호하지만 매출 추세는{" "}
+                <span className="font-bold text-rose-700">12% 둔화</span>되었습니다. 핵심 원인은{" "}
+                <span className="font-bold">제안 단계의 후속 활동 부족</span>입니다.
               </p>
               <p>
-                제안 → 계약 전환율이 11% → 7%로 떨어진 건 '제안 후 7일 내 후속 활동'이 45%에 그치기 때문. 이번 주에 제안 단계 9개 기업에 후속 활동을 일괄 수행하면{" "}
-                <span className="font-bold text-emerald-700">1.5~2억 매출 회복</span> 예상.
+                제안 → 계약 전환율이 11% → 7%로 떨어진 것은 '제안 후 7일 내 후속 활동'이 45%에 그치기 때문입니다. 이번 주에 제안 단계 9개 기업에 후속 활동을 일괄 수행하시면{" "}
+                <span className="font-bold text-emerald-700">1.5~2억 매출 회복</span>이 예상됩니다.
               </p>
               <p>
-                가장 빨리 시도할 만한 개선:{" "}
+                가장 빨리 시도해볼 만한 개선:{" "}
                 <Link href="/actions#patterns" className="text-indigo-700 hover:underline font-medium">
                   '미팅 후 5분 룰'
                 </Link>{" "}
-                도입.
+                도입입니다.
               </p>
             </div>
           </section>

@@ -114,7 +114,7 @@ export default function SettingsPage() {
             <div className="space-y-3 text-sm">
               <ToggleRow
                 title="회사 도메인 제한"
-                desc="@makers.co 으로 끝나는 이메일만 가입 허용"
+                desc="@makers.co 으로 끝나는 이메일만 가입을 허용합니다."
                 on={domainOn}
                 onChange={setDomainOn}
               />
@@ -129,7 +129,7 @@ export default function SettingsPage() {
               <hr className="border-slate-100" />
               <ToggleRow
                 title="Row Level Security (RLS)"
-                desc="데이터 행 단위 접근 제어. 운영 환경에서는 ON 권장."
+                desc="데이터 행 단위 접근 제어. 운영 환경에서는 ON을 권장드립니다."
                 on={rlsOn}
                 onChange={setRlsOn}
               />
@@ -155,18 +155,19 @@ export default function SettingsPage() {
                   className="w-full max-w-md px-3 py-2 border border-slate-300 rounded-md font-mono text-xs"
                 />
                 <div className="text-[11px] text-slate-500 mt-1">
-                  환경변수로 관리됨. 코드에 직접 노출되지 않음.
+                  환경변수로 관리됩니다. 코드에 직접 노출되지 않습니다.
                 </div>
               </div>
               <hr className="border-slate-100" />
               <ToggleRow
                 title="대시보드 '우선 연락 추천' 자동 새로고침"
-                desc="매일 오전 8시 자동 분석"
+                desc="매일 오전 8시 자동 분석합니다."
                 on={aiAuto}
                 onChange={setAiAuto}
               />
               <div className="bg-amber-50 border border-amber-200 rounded p-3 text-xs text-slate-700">
-                💡 이번 달 AI 사용량: <span className="font-bold">$3.42 / $20.00</span> (월 한도)
+                <span className="font-semibold text-amber-900">이번 달 AI 사용량</span>{" "}
+                <span className="font-bold">$3.42 / $20.00</span> (월 한도)
               </div>
             </div>
           </section>
@@ -176,7 +177,7 @@ export default function SettingsPage() {
             <div className="space-y-3 text-sm">
               <ToggleRow
                 title="자동 주간 백업"
-                desc="매주 금요일 18시, CSV로 다운로드 링크 발송"
+                desc="매주 금요일 18시, CSV 다운로드 링크를 발송해드립니다."
                 on={backupAuto}
                 onChange={setBackupAuto}
               />
@@ -185,7 +186,7 @@ export default function SettingsPage() {
                   onClick={() => alert("백업 다운로드 (샘플)")}
                   className="px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50"
                 >
-                  📥 지금 백업 받기
+                  지금 백업 받기
                 </button>
                 <button
                   onClick={() => alert("과거 백업 목록 (샘플)")}
@@ -204,7 +205,7 @@ export default function SettingsPage() {
                 <div>
                   <div className="font-bold text-indigo-900">Free 플랜</div>
                   <div className="text-xs text-indigo-700 mt-1">
-                    강의 학습용. 사용자 5명 / Supabase Free 한도 내.
+                    강의 학습용입니다. 사용자 5명 / Supabase Free 한도 내에서 이용 가능합니다.
                   </div>
                 </div>
                 <button className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md">

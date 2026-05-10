@@ -12,7 +12,7 @@ export default function ActivitiesPage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">활동</h1>
-          <p className="text-xs text-slate-500">미팅·통화·메일 등 모든 접점 이력</p>
+          <p className="text-xs text-slate-500">미팅·통화·메일 등 모든 접점 이력입니다.</p>
         </div>
         <button
           onClick={() => setOpenAct(true)}
@@ -49,10 +49,11 @@ export default function ActivitiesPage() {
         </div>
 
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex items-start gap-3">
-          <span className="text-amber-700">🔍</span>
           <div className="flex-1 text-sm text-slate-700">
-            <span className="font-semibold">AI 인사이트:</span> 최근 30일 활동 142건 중{" "}
-            <span className="font-bold text-rose-700">22건(15%)</span>이 '다음 액션' 미입력 상태.{" "}
+            <span className="font-semibold text-amber-900">AI 인사이트</span>
+            <span className="text-slate-500"> · </span>
+            최근 30일 활동 142건 중{" "}
+            <span className="font-bold text-rose-700">22건(15%)</span>이 '다음 액션' 미입력 상태입니다.{" "}
             <Link href="/actions#patterns" className="text-indigo-600 hover:underline">
               개선 액션 보기 →
             </Link>
@@ -87,7 +88,7 @@ export default function ActivitiesPage() {
               type="mail"
               typeLabel="메일"
               text="텀블벅스튜디오 / 정한솔 — 회의록 송부"
-              metaWarn="⚠ '다음 액션' 미입력"
+              metaWarn="'다음 액션' 미입력"
               href="/companies/c4"
             />
           </ul>

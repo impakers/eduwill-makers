@@ -9,13 +9,8 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
       <div className="w-[400px] bg-white border border-slate-200 rounded-lg shadow-sm p-8">
         <div className="text-center mb-6">
-          <div className="inline-flex items-center gap-2">
-            <span className="w-8 h-8 bg-indigo-500 rounded-md flex items-center justify-center text-white text-sm font-black">
-              M
-            </span>
-            <span className="text-lg font-bold text-slate-900">Makers</span>
-          </div>
-          <p className="text-xs text-slate-500 mt-1.5">Marketing CRM</p>
+          <div className="text-lg font-bold text-slate-900">Makers</div>
+          <p className="text-xs text-slate-500 mt-1">Marketing CRM</p>
         </div>
 
         <form
@@ -60,7 +55,7 @@ export default function LoginPage() {
         </div>
 
         <div className="mt-6 pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
-          @makers.co 도메인이 아닌 메일은 가입 거부.
+          @makers.co 도메인이 아닌 메일은 가입이 거부됩니다.
         </div>
       </div>
     </div>

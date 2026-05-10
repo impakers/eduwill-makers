@@ -14,14 +14,14 @@ export default function ActionsPage() {
         <div>
           <h1 className="text-lg font-semibold text-slate-900">Next Action</h1>
           <p className="text-xs text-slate-500">
-            AI가 모든 기업·딜·활동 데이터를 분석해 '지금 무엇을 해야 하는지'를 추천.
+            AI가 모든 기업·딜·활동 데이터를 분석해 '지금 무엇을 해야 하는지'를 추천합니다.
           </p>
         </div>
         <button
           onClick={() => alert("AI 재분석 중... (샘플 화면)")}
           className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
         >
-          🔄 AI 재분석
+          AI 재분석
         </button>
       </header>
 
@@ -36,7 +36,7 @@ export default function ActionsPage() {
         <section className="bg-white border border-slate-200 rounded-xl">
           <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              ⚡ 즉시 처리 권장
+              즉시 처리 권장
               <span className="bg-rose-600 text-white text-[10px] px-2 py-0.5 rounded-full">3건</span>
             </h2>
             <span className="text-xs text-slate-500">AI 신뢰도: 높음</span>
@@ -50,7 +50,7 @@ export default function ActionsPage() {
               statusLabel="위험"
               statusClass="stage-risk"
               actionTitle="후속 통화 (4/29 안에)"
-              desc="제안서 발송 후 14일 무응답. 이대로 두면 30일 무응답으로 자연 실종될 가능성 높음."
+              desc="제안서 발송 후 14일 무응답 상태입니다. 이대로 두면 30일 무응답으로 자연 실종될 가능성이 높습니다."
               evidence="activity #142 (2026-04-15 제안서 발송), 이후 활동 없음 · 동종 기업 평균 응답 7~10일"
               onApply={() => setOpenApply(true)}
               onEdit={() => setOpenEdit(true)}
@@ -63,7 +63,7 @@ export default function ActionsPage() {
               statusLabel="제안"
               statusClass="stage-proposal"
               actionTitle="견적 컨펌 메일 (오늘 마감)"
-              desc="6일 전 제안 단계 진입 후 후속 활동 없음. 컨펌 받지 못하면 다음 주로 미뤄짐."
+              desc="6일 전 제안 단계 진입 후 후속 활동이 없습니다. 컨펌 받지 못하면 다음 주로 미뤄집니다."
               evidence="activity #138 (2026-04-21 제안 단계 변경), 약속된 컨펌 시점 도래"
               onApply={() => setOpenApply(true)}
               onEdit={() => setOpenEdit(true)}
@@ -76,7 +76,7 @@ export default function ActionsPage() {
               statusLabel="진행중"
               statusClass="stage-active"
               actionTitle="중간 보고 자료 송부 (4/30)"
-              desc="3개월 SNS 광고 진행중. 계약상 4/30 중간 보고 마감. 자료 미리 준비 필요."
+              desc="3개월 SNS 광고 진행 중입니다. 계약상 4/30이 중간 보고 마감입니다. 자료를 미리 준비해주세요."
               evidence="deal #18 계약 조건 '월별 중간 보고' · 마감 3일 전"
               onApply={() => setOpenApply(true)}
               onEdit={() => setOpenEdit(true)}
@@ -86,7 +86,7 @@ export default function ActionsPage() {
 
         <section className="bg-white border border-slate-200 rounded-xl">
           <div className="px-5 py-3 border-b border-slate-100">
-            <h2 className="text-sm font-bold text-slate-900">📅 이번 주 권장 액션 (7건)</h2>
+            <h2 className="text-sm font-bold text-slate-900">이번 주 권장 액션 (7건)</h2>
           </div>
           <div className="divide-y divide-slate-100">
             {[
@@ -116,7 +116,7 @@ export default function ActionsPage() {
         <section id="patterns" className="bg-white border border-slate-200 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              🔍 AI 액션 패턴 분석
+              AI 액션 패턴 분석
               <span className="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">
                 AI
               </span>
@@ -127,9 +127,9 @@ export default function ActionsPage() {
           <div className="bg-slate-50 border border-slate-100 rounded-lg p-4 mb-4">
             <p className="text-sm text-slate-700 leading-relaxed">
               지난 4주간 '미팅 후 후속 조치'가 평균{" "}
-              <span className="font-bold text-rose-700">3.2일</span>이 걸렸어. 업계 권장은{" "}
-              <span className="font-bold">24시간 이내</span>.<br />
-              제안 → 계약 전환율도 <span className="font-bold text-rose-700">11% → 7%</span>로 떨어졌는데, 이 둘은 강한 상관관계를 보임. <span className="font-bold">'미팅 직후 5분 룰'</span> 도입을 권장.
+              <span className="font-bold text-rose-700">3.2일</span>이 걸렸습니다. 업계 권장은{" "}
+              <span className="font-bold">24시간 이내</span>입니다.<br />
+              제안 → 계약 전환율도 <span className="font-bold text-rose-700">11% → 7%</span>로 떨어졌으며, 이 둘은 강한 상관관계를 보입니다. <span className="font-bold">'미팅 직후 5분 룰'</span> 도입을 권장드립니다.
             </p>
           </div>
 
@@ -145,9 +145,9 @@ export default function ActionsPage() {
             개선 제안
           </h3>
           <ul className="space-y-3 text-sm">
-            <Suggestion title="미팅 후 5분 내 '다음 액션' 강제 입력 룰 도입" desc="미팅 종료 알림과 함께 '다음 액션 입력해줘' 팝업 띄우기. 가장 큰 개선 효과 예상." />
-            <Suggestion title="제안 단계 진입 시 '7일 후 자동 알림' 등록" desc="제안 단계로 변경되는 순간, 7일 뒤 '후속 통화' 액션을 자동으로 일정에 넣기." />
-            <Suggestion title="'다음 액션' 미입력 활동에 매주 한 번 알림" desc="금요일 오후, 한 주 동안 '다음 액션'이 비어있는 활동 목록을 슬랙으로 발송." />
+            <Suggestion title="미팅 후 5분 내 '다음 액션' 강제 입력 룰 도입" desc="미팅 종료 알림과 함께 '다음 액션 입력해주세요' 팝업을 띄웁니다. 가장 큰 개선 효과가 예상됩니다." />
+            <Suggestion title="제안 단계 진입 시 '7일 후 자동 알림' 등록" desc="제안 단계로 변경되는 순간, 7일 뒤 '후속 통화' 액션을 자동으로 일정에 등록합니다." />
+            <Suggestion title="'다음 액션' 미입력 활동에 매주 한 번 알림" desc="금요일 오후, 한 주 동안 '다음 액션'이 비어있는 활동 목록을 슬랙으로 발송합니다." />
           </ul>
         </section>
       </div>
@@ -155,7 +155,7 @@ export default function ActionsPage() {
       <Modal
         open={openApply}
         onClose={() => setOpenApply(false)}
-        title="✅ 활동에 추가됨"
+        title="활동에 추가됨"
         width={420}
         footer={
           <button
@@ -166,7 +166,7 @@ export default function ActionsPage() {
           </button>
         }
       >
-        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록됐어.</p>
+        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록되었습니다.</p>
       </Modal>
 
       <Modal
@@ -305,7 +305,6 @@ function ImmediateRow({
         >
           수정
         </button>
-        <button className="px-3 py-1.5 text-xs text-slate-500 hover:text-slate-700">무시</button>
       </div>
     </div>
   );
@@ -343,7 +342,7 @@ function Metric({
 function Suggestion({ title, desc }: { title: string; desc: string }) {
   return (
     <li className="flex items-start gap-3">
-      <span className="text-emerald-500 mt-0.5">✓</span>
+      <span className="text-emerald-500 mt-0.5">●</span>
       <div>
         <div className="font-medium text-slate-900">{title}</div>
         <div className="text-xs text-slate-600 mt-0.5">{desc}</div>
