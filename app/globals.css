@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #1e293b;
 }
 
 @theme inline {
@@ -12,15 +12,77 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Apple SD Gothic Neo",
+    "Pretendard",
+    "Noto Sans KR",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
 }
+
+/* Sidebar nav link */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  position: relative;
+}
+.nav-link:hover {
+  background: #1e293b;
+}
+.nav-link.active {
+  background: #1e293b;
+  color: white;
+}
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 1rem;
+  background: #818cf8;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Stage pills */
+.stage-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-block;
+}
+.stage-lead { background: #e0e7ff; color: #3730a3; }
+.stage-meeting { background: #cffafe; color: #155e75; }
+.stage-proposal { background: #fef3c7; color: #92400e; }
+.stage-contract { background: #dcfce7; color: #166534; }
+.stage-active { background: #dbeafe; color: #1e40af; }
+.stage-done { background: #e5e7eb; color: #374151; }
+.stage-fail { background: #fee2e2; color: #991b1b; }
+.stage-risk { background: #fee2e2; color: #991b1b; }
+
+/* Activity type pills */
+.act-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-block;
+}
+.act-meeting { background: #cffafe; color: #155e75; }
+.act-call { background: #d1fae5; color: #065f46; }
+.act-mail { background: #fef3c7; color: #92400e; }
+.act-proposal { background: #ede9fe; color: #5b21b6; }
+.act-report { background: #dbeafe; color: #1e40af; }
