@@ -17,9 +17,9 @@ type ActRow = {
 };
 
 const ALL: ActRow[] = [
-  { date: "2026-04-27", dateLabel: "2026-04-27 (오늘)", time: "09:30", type: "call", typeLabel: "통화", text: "푸른샐러드 / 장유진 — 첫 미팅 일정 조율", meta: "15분 · 다음 액션: 4/30 미팅 진행", href: "/companies/c5" },
-  { date: "2026-04-27", dateLabel: "2026-04-27 (오늘)", time: "11:00", type: "meeting", typeLabel: "미팅", text: "블루마켓브랜드 / 김민수 — 4월 캠페인 결과 공유", meta: "45분 · 참석: 명시연, 김운영, 김민수 · 다음 액션: 4/30 중간보고 자료 송부", href: "/companies/c2" },
-  { date: "2026-04-27", dateLabel: "2026-04-27 (오늘)", time: "14:20", type: "mail", typeLabel: "메일", text: "(주)다온소프트 / 박지영 — 견적 리마인드 메일", meta: "다음 액션: 4/29 후속 통화", href: "/companies/c1" },
+  { date: "2026-04-27", dateLabel: "2026-04-27 (월)", time: "09:30", type: "call", typeLabel: "통화", text: "푸른샐러드 / 장유진 — 첫 미팅 일정 조율", meta: "15분 · 다음 액션: 4/30 미팅 진행", href: "/companies/c5" },
+  { date: "2026-04-27", dateLabel: "2026-04-27 (월)", time: "11:00", type: "meeting", typeLabel: "미팅", text: "블루마켓브랜드 / 김민수 — 4월 캠페인 결과 공유", meta: "45분 · 참석: 명시연, 김운영, 김민수 · 다음 액션: 4/30 중간보고 자료 송부", href: "/companies/c2" },
+  { date: "2026-04-27", dateLabel: "2026-04-27 (월)", time: "14:20", type: "mail", typeLabel: "메일", text: "(주)다온소프트 / 박지영 — 견적 리마인드 메일", meta: "다음 액션: 4/29 후속 통화", href: "/companies/c1" },
   { date: "2026-04-26", dateLabel: "2026-04-26 (일)", time: "10:00", type: "proposal", typeLabel: "제안서", text: "청솔스쿨 / 이수영 — 1차 제안서 발송", meta: "파일: 청솔_제안서_v1.pdf · 다음 액션: 응답 대기", href: "/companies/c3" },
   { date: "2026-04-26", dateLabel: "2026-04-26 (일)", time: "13:30", type: "mail", typeLabel: "메일", text: "블루마켓브랜드 / 김민수 — 캠페인 보고 요약 전달", meta: "다음 액션: 4/27 미팅에서 상세 공유", href: "/companies/c2" },
   { date: "2026-04-25", dateLabel: "2026-04-25 (금)", time: "11:00", type: "call", typeLabel: "통화", text: "푸른샐러드 / 장유진 — 도입 일정 사전 점검", meta: "10분", href: "/companies/c5" },
@@ -104,7 +104,7 @@ export default function ActivitiesPage() {
       </header>
 
       <div className="p-8 space-y-4">
-        <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-2">
+        <div className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex items-center gap-2">
           <input
             type="text"
             placeholder="요약·기업 검색"
@@ -129,7 +129,7 @@ export default function ActivitiesPage() {
           </select>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg">
+        <div className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           {grouped.map((g, gi) => (
             <div key={g.dateLabel}>
               <DateHeader date={g.dateLabel} first={gi === 0} />
@@ -219,7 +219,7 @@ export default function ActivitiesPage() {
 function DateHeader({ date, first }: { date: string; first?: boolean }) {
   return (
     <div
-      className={`px-5 py-3 ${first ? "" : "border-t"} border-b border-slate-100 text-xs text-slate-500 font-semibold uppercase`}
+      className={`px-5 py-3 ${first ? "" : "border-t"} border-b border-slate-100 text-[11px] text-slate-500 font-semibold uppercase tracking-wider tabular-nums`}
     >
       {date}
     </div>
@@ -245,7 +245,7 @@ function Row({
 }) {
   return (
     <li className="px-5 py-3 flex gap-4 items-start">
-      <div className="w-12 text-xs text-slate-500 pt-0.5">{time}</div>
+      <div className="w-12 text-xs text-slate-500 pt-0.5 tabular-nums">{time}</div>
       <span className={`act-pill act-${type}`}>{typeLabel}</span>
       <div className="flex-1">
         <div className="text-sm text-slate-800">{text}</div>

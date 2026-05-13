@@ -12,7 +12,7 @@ type NavItem = {
 
 const top: NavItem[] = [
   { href: "/", label: "대시보드" },
-  { href: "/actions", label: "Next Action", badge: "3" },
+  { href: "/actions", label: "추천 액션" },
   { href: "/revenue", label: "매출 분석" },
 ];
 

@@ -7,7 +7,7 @@ export default function LoginPage() {
   const router = useRouter();
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
-      <div className="w-[400px] bg-white border border-slate-200 rounded-lg shadow-sm p-8">
+      <div className="w-[400px] bg-white border border-slate-200/70 rounded-2xl shadow-[0_4px_24px_rgba(15,23,42,0.06)] p-8">
         <div className="text-center mb-6">
           <div className="text-lg font-bold text-slate-900">Makers</div>
           <p className="text-xs text-slate-500 mt-1">Marketing CRM</p>

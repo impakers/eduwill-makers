@@ -22,7 +22,7 @@ function PipelineCell({ bg, num, lbl, value, delta, label }: PipelineCellProps) 
 }
 
 export default function WeeklyReportPreview({
-  periodLabel = "2026-04-21 ~ 04-27",
+  periodLabel = "2026-05-04 ~ 05-10",
 }: {
   periodLabel?: string;
 }) {
@@ -106,7 +106,7 @@ export default function WeeklyReportPreview({
         <ol className="text-sm text-slate-700 space-y-1.5 list-decimal list-inside">
           <li>위험 기업 5곳 우선 접촉 (다온 / 위저드에듀 외 3곳)</li>
           <li>마감 임박 딜 3건 점검 (블루마켓 중간보고 / 청솔 컨펌 / 다온 후속)</li>
-          <li>4월 신규 리드 5곳 첫 미팅 제안</li>
+          <li>5월 신규 리드 5곳 첫 미팅 제안</li>
         </ol>
       </section>
     </article>

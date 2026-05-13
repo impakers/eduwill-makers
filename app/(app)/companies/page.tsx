@@ -24,7 +24,7 @@ export default function CompaniesPage() {
       </header>
 
       <div className="p-8 space-y-4">
-        <div className="bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-2">
+        <div className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-4 flex items-center gap-2">
           <input
             type="text"
             placeholder="회사명·담당자 검색"
@@ -63,9 +63,9 @@ export default function CompaniesPage() {
           </select>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden">
           <table className="w-full text-sm">
-            <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
+            <thead className="bg-slate-50/60 text-[11px] text-slate-500 uppercase tracking-wider">
               <tr>
                 <th className="text-left px-4 py-2"><input type="checkbox" /></th>
                 <th className="text-left px-4 py-2">회사명</th>

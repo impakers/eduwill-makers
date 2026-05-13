@@ -85,7 +85,7 @@ export default function CompanyDetailPage({
       </header>
 
       <div className="p-8 space-y-6">
-        <section className="bg-white border border-slate-200 rounded-lg p-6">
+        <section className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6">
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export default function CompanyDetailPage({
         </section>
 
         {company.riskFlag && (
-          <section className="bg-amber-50 border border-amber-200 rounded-lg p-5">
+          <section className="bg-amber-50/80 border border-amber-200/70 rounded-2xl p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="text-sm font-semibold text-amber-900 flex items-center gap-2">
@@ -158,7 +158,7 @@ export default function CompanyDetailPage({
           </section>
         )}
 
-        <section className="bg-white border border-slate-200 rounded-lg">
+        <section className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-900">진행/완료 딜</h3>
             <span className="text-xs text-slate-500">
@@ -169,7 +169,7 @@ export default function CompanyDetailPage({
             <div className="px-5 py-6 text-sm text-slate-500 text-center">진행 중인 딜이 없습니다.</div>
           ) : (
             <table className="w-full text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
+              <thead className="bg-slate-50/60 text-[11px] text-slate-500 uppercase tracking-wider">
                 <tr>
                   <th className="text-left px-4 py-2">프로젝트</th>
                   <th className="text-left px-4 py-2">종류</th>
@@ -183,8 +183,8 @@ export default function CompanyDetailPage({
                   <tr key={d.id} className="hover:bg-slate-50">
                     <td className="px-4 py-2 font-medium text-slate-900">{d.name}</td>
                     <td className="px-4 py-2 text-slate-600">{d.type}</td>
-                    <td className="px-4 py-2 text-right text-slate-800">{formatWon(d.amountWon)}</td>
-                    <td className="px-4 py-2 text-slate-600">
+                    <td className="px-4 py-2 text-right text-slate-800 tabular-nums font-semibold">{formatWon(d.amountWon)}</td>
+                    <td className="px-4 py-2 text-slate-600 tabular-nums">
                       {d.startDate} ~ {d.endDate}
                     </td>
                     <td className="px-4 py-2">
@@ -197,7 +197,7 @@ export default function CompanyDetailPage({
           )}
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-lg">
+        <section className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-900">활동 이력</h3>
             <button
@@ -213,7 +213,7 @@ export default function CompanyDetailPage({
             ) : (
               cActs.map((a) => (
                 <li key={a.id} className="px-5 py-3 flex gap-4">
-                  <div className="w-12 text-xs text-slate-500 pt-0.5">{a.occurredAt.slice(5, 10)}</div>
+                  <div className="w-12 text-xs text-slate-500 pt-0.5 tabular-nums">{a.occurredAt.slice(5, 10)}</div>
                   <div className="w-16">
                     <span className={`act-pill act-${a.type}`}>{ACT_TYPE_LABEL[a.type]}</span>
                   </div>

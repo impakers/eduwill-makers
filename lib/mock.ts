@@ -613,14 +613,14 @@ export const pipelineDeltas = {
 };
 
 export const monthlyRevenue = [
-  { month: "11월", amount: 1.8 },
   { month: "12월", amount: 2.1 },
   { month: "1월", amount: 2.3 },
   { month: "2월", amount: 2.7 },
   { month: "3월", amount: 2.75 },
-  { month: "4월", amount: 2.4, current: true },
-  { month: "5월", amount: 2.1, forecast: true },
+  { month: "4월", amount: 2.4 },
+  { month: "5월", amount: 2.1, current: true },
   { month: "6월", amount: 2.25, forecast: true },
+  { month: "7월", amount: 2.4, forecast: true },
 ];
 
 export const industryDistribution = [

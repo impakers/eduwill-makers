@@ -17,7 +17,7 @@ export default function SettingsPage() {
 
       <div className="p-8 grid grid-cols-4 gap-6">
         <aside className="col-span-1 sticky top-8 self-start">
-          <ul className="bg-white border border-slate-200 rounded-lg overflow-hidden text-sm">
+          <ul className="bg-white border border-slate-200/70 rounded-2xl overflow-hidden text-sm shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <li>
               <a href="#workspace" className="block px-4 py-2.5 bg-indigo-50 text-indigo-700 font-medium border-l-2 border-indigo-600">
                 워크스페이스
@@ -29,7 +29,7 @@ export default function SettingsPage() {
         </aside>
 
         <div className="col-span-3 space-y-6">
-          <section id="workspace" className="bg-white border border-slate-200 rounded-xl p-6">
+          <section id="workspace" className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6">
             <h2 className="text-sm font-bold text-slate-900 mb-4">워크스페이스</h2>
             <div className="space-y-3 text-sm">
               <div>
@@ -61,7 +61,7 @@ export default function SettingsPage() {
             </div>
           </section>
 
-          <section id="members" className="bg-white border border-slate-200 rounded-xl p-6">
+          <section id="members" className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-bold text-slate-900">팀 멤버</h2>
               <button
@@ -72,7 +72,7 @@ export default function SettingsPage() {
               </button>
             </div>
             <table className="w-full text-sm">
-              <thead className="text-xs text-slate-500 uppercase">
+              <thead className="text-[11px] text-slate-500 uppercase tracking-wider">
                 <tr>
                   <th className="text-left py-2">이름</th>
                   <th className="text-left py-2">이메일</th>
@@ -104,7 +104,7 @@ export default function SettingsPage() {
             </table>
           </section>
 
-          <section id="auth" className="bg-white border border-slate-200 rounded-xl p-6">
+          <section id="auth" className="bg-white border border-slate-200/70 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] p-6">
             <h2 className="text-sm font-bold text-slate-900 mb-4">인증·도메인</h2>
             <div className="space-y-3 text-sm">
               <ToggleRow

@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { pipelineCounts } from "@/lib/mock";
+import { EASE, useAnimateInView } from "@/lib/chart";
 
 const STAGES: {
   key: keyof typeof pipelineCounts;
@@ -19,18 +22,27 @@ const STAGES: {
 ];
 
 export default function PipelineStrip() {
+  const [ref, mounted] = useAnimateInView<HTMLDivElement>();
   return (
-    <div className="grid grid-cols-7 gap-2 text-center text-xs">
-      {STAGES.map((s) => (
-        <Link
-          key={s.key}
-          href={`/companies?stage=${s.key}`}
-          className={`block ${s.bg} ${s.hover} rounded p-2`}
-        >
-          <div className={`text-base font-bold ${s.num}`}>{pipelineCounts[s.key]}</div>
-          <div className={s.text}>{s.label}</div>
-        </Link>
-      ))}
+    <div ref={ref} className="grid grid-cols-7 gap-2 text-center text-xs">
+      {STAGES.map((s, i) => {
+        const delay = i * 60;
+        return (
+          <Link
+            key={s.key}
+            href={`/companies?stage=${s.key}`}
+            className={`block ${s.bg} ${s.hover} rounded p-2`}
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? "translateY(0)" : "translateY(8px)",
+              transition: `opacity 0.4s ease-out ${delay}ms, transform 0.5s ${EASE} ${delay}ms`,
+            }}
+          >
+            <div className={`text-base font-bold ${s.num}`}>{pipelineCounts[s.key]}</div>
+            <div className={s.text}>{s.label}</div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

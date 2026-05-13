@@ -345,12 +345,12 @@ function Column({
         e.preventDefault();
         onDrop();
       }}
-      className={`${cls.bg} border rounded-lg p-3 transition ${isDragOver ? `ring-2 ${cls.drop}` : ""}`}
+      className={`${cls.bg} border rounded-2xl p-4 transition shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${isDragOver ? `ring-2 ${cls.drop}` : ""}`}
       data-stage={stage}
     >
       <div className="flex justify-between items-center mb-3">
-        <div className={`font-semibold text-sm ${cls.title}`}>{title}</div>
-        <span className={`text-xs ${cls.sub}`}>{count} · {sum}</span>
+        <div className={`font-semibold text-[11px] uppercase tracking-[0.08em] ${cls.title}`}>{title}</div>
+        <span className={`text-xs tabular-nums ${cls.sub}`}>{count} · {sum}</span>
       </div>
       <div className="space-y-2">
         {cards.map((c) => (
@@ -364,12 +364,12 @@ function Column({
             }}
             onDragEnd={onDragEnd}
             onClick={() => onCardClick(c.id)}
-            className="bg-white border border-slate-200 rounded p-3 hover:shadow-md cursor-grab active:cursor-grabbing select-none"
+            className="bg-white border border-slate-200/70 rounded-xl p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:shadow-[0_4px_12px_rgba(15,23,42,0.08)] hover:-translate-y-0.5 transition-all duration-200 cursor-grab active:cursor-grabbing select-none"
           >
-            <div className="font-medium text-sm text-slate-900">{c.name}</div>
+            <div className="font-medium text-sm text-slate-900 leading-snug">{c.name}</div>
             <div className="text-xs text-slate-500 mt-0.5">{c.company}</div>
-            <div className="flex justify-between items-center mt-2">
-              <span className="text-sm font-bold text-slate-800">{c.amountLabel}</span>
+            <div className="flex justify-between items-center mt-2.5">
+              <span className="text-sm font-bold text-slate-800 tabular-nums tracking-tight">{c.amountLabel}</span>
               <span
                 className={`text-[10px] font-medium ${
                   c.signalTone === "rose"
@@ -387,7 +387,7 @@ function Column({
           </div>
         ))}
         {cards.length === 0 && (
-          <div className="text-center text-xs text-slate-400 py-6 border border-dashed border-slate-300 rounded">여기로 드래그</div>
+          <div className="text-center text-xs text-slate-400 py-6 border border-dashed border-slate-300 rounded-xl">여기로 드래그</div>
         )}
       </div>
     </div>
@@ -404,9 +404,9 @@ function DealsTable({
   onStageChange: (id: string, stage: Stage) => void;
 }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+    <div className="bg-white border border-slate-200/70 rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
       <table className="w-full text-sm">
-        <thead className="bg-slate-50 border-b border-slate-200 text-xs text-slate-600">
+        <thead className="bg-slate-50/60 border-b border-slate-200/70 text-[11px] uppercase tracking-wider text-slate-500">
           <tr>
             <th className="text-left px-4 py-2 font-medium">프로젝트</th>
             <th className="text-left px-4 py-2 font-medium">기업</th>
@@ -428,9 +428,9 @@ function DealsTable({
               </td>
               <td className="px-4 py-2 text-slate-700">{d.company}</td>
               <td className="px-4 py-2 text-slate-600">{d.kind}</td>
-              <td className="px-4 py-2 text-right font-semibold text-slate-800">{d.amountLabel}</td>
-              <td className="px-4 py-2 text-slate-600">{d.start}</td>
-              <td className="px-4 py-2 text-slate-600">{d.end}</td>
+              <td className="px-4 py-2 text-right font-semibold text-slate-800 tabular-nums">{d.amountLabel}</td>
+              <td className="px-4 py-2 text-slate-600 tabular-nums">{d.start}</td>
+              <td className="px-4 py-2 text-slate-600 tabular-nums">{d.end}</td>
               <td className="px-4 py-2">
                 <select
                   value={d.stage}

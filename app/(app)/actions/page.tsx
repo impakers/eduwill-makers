@@ -3,353 +3,346 @@
 import Link from "next/link";
 import { useState } from "react";
 import Modal from "@/components/Modal";
+import { EASE, useAnimateInView } from "@/lib/chart";
 
 export default function ActionsPage() {
-  const [openApply, setOpenApply] = useState(false);
-  const [openEdit, setOpenEdit] = useState(false);
+  const [openDone, setOpenDone] = useState(false);
 
   return (
     <>
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
-        <div>
-          <h1 className="text-lg font-semibold text-slate-900">Next Action</h1>
+        <div className="flex items-baseline gap-3">
+          <h1 className="text-lg font-semibold text-slate-900">오늘의 액션</h1>
+          <span className="text-xs text-slate-500">2026-05-14 (목) · 09:12 분석</span>
         </div>
         <button
-          onClick={() => alert("AI 재분석 중... (샘플 화면)")}
-          className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
+          onClick={() => alert("AI 재분석 (샘플)")}
+          className="px-3 py-1.5 text-sm border border-slate-300 rounded-md hover:bg-slate-50 text-slate-700"
         >
-          AI 재분석
+          재분석
         </button>
       </header>
 
-      <div className="p-8 space-y-6">
-        <section className="grid grid-cols-4 gap-4">
-          <SummaryCard tone="rose" label="즉시 처리" num={3} sub="오늘~내일 마감" />
-          <SummaryCard tone="amber" label="이번 주" num={7} sub="이번 주 안에 처리" />
-          <SummaryCard tone="slate" label="언젠가" num={12} sub="우선순위 낮음" />
-          <SummaryCard tone="emerald" label="이번 달 처리" num={42} sub="완료된 액션" />
-        </section>
-
-        <section className="bg-white border border-slate-200 rounded-xl">
-          <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              즉시 처리 권장
-              <span className="bg-rose-600 text-white text-[10px] px-2 py-0.5 rounded-full">3건</span>
-            </h2>
-            <span className="text-xs text-slate-500">AI 신뢰도: 높음</span>
-          </div>
-          <div className="divide-y divide-slate-100">
-            <ImmediateRow
-              color="bg-rose-500"
-              company="(주)다온소프트"
-              companyHref="/companies/c1"
-              contact="박지영 마케팅팀장"
-              statusLabel="위험"
-              statusClass="stage-risk"
-              actionTitle="후속 통화 (4/29 안에)"
-              desc="제안서 발송 후 14일 무응답 상태입니다. 이대로 두면 30일 무응답으로 자연 실종될 가능성이 높습니다."
-              evidence="activity #142 (2026-04-15 제안서 발송), 이후 활동 없음 · 동종 기업 평균 응답 7~10일"
-              onApply={() => setOpenApply(true)}
-              onEdit={() => setOpenEdit(true)}
-            />
-            <ImmediateRow
-              color="bg-amber-500"
-              company="청솔스쿨"
-              companyHref="/companies/c3"
-              contact="이수영 그로스 매니저"
-              statusLabel="제안"
-              statusClass="stage-proposal"
-              actionTitle="견적 컨펌 메일 (오늘 마감)"
-              desc="6일 전 제안 단계 진입 후 후속 활동이 없습니다. 컨펌 받지 못하면 다음 주로 미뤄집니다."
-              evidence="activity #138 (2026-04-21 제안 단계 변경), 약속된 컨펌 시점 도래"
-              onApply={() => setOpenApply(true)}
-              onEdit={() => setOpenEdit(true)}
-            />
-            <ImmediateRow
-              color="bg-amber-500"
-              company="블루마켓브랜드"
-              companyHref="/companies/c2"
-              contact="김민수 디지털팀장"
-              statusLabel="진행중"
-              statusClass="stage-active"
-              actionTitle="중간 보고 자료 송부 (4/30)"
-              desc="3개월 SNS 광고 진행 중입니다. 계약상 4/30이 중간 보고 마감입니다. 자료를 미리 준비해주세요."
-              evidence="deal #18 계약 조건 '월별 중간 보고' · 마감 3일 전"
-              onApply={() => setOpenApply(true)}
-              onEdit={() => setOpenEdit(true)}
-            />
-          </div>
-        </section>
-
-        <section className="bg-white border border-slate-200 rounded-xl">
-          <div className="px-5 py-3 border-b border-slate-100">
-            <h2 className="text-sm font-bold text-slate-900">이번 주 권장 액션 (7건)</h2>
-          </div>
-          <div className="divide-y divide-slate-100">
-            {[
-              ["별빛스튜디오", "정한솔", "미팅 후 회의록 송부 — 2일째 미발송"],
-              ["푸른샐러드", "장유진", "신규 리드 — 첫 미팅 일정 제안 (어제 등록)"],
-              ["그루카페", "윤소희", "계약서 송부 — 5일째 대기"],
-              ["갈매기북스", "최지훈", "추가 패키지 제안 — 이전 계약 종료 임박"],
-            ].map(([co, ct, desc]) => (
-              <div key={co} className="px-5 py-3 text-sm flex items-center justify-between">
-                <div>
-                  <span className="font-medium text-slate-900">{co}</span>
-                  <span className="text-slate-500 text-xs ml-2">/ {ct}</span>
-                  <div className="text-xs text-slate-600 mt-0.5">{desc}</div>
-                </div>
-                <button
-                  onClick={() => setOpenApply(true)}
-                  className="px-2.5 py-1 text-xs border border-slate-300 rounded"
-                >
-                  처리
-                </button>
-              </div>
-            ))}
-            <div className="px-5 py-3 text-sm text-slate-500 text-center">… 외 3건</div>
-          </div>
-        </section>
-
-        <section id="patterns" className="bg-white border border-slate-200 rounded-xl p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              AI 액션 패턴 분석
-              <span className="text-[10px] bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">
-                AI
-              </span>
-            </h2>
-            <span className="text-xs text-slate-500">최근 4주 데이터 기준</span>
-          </div>
-
-          <div className="bg-slate-50 border border-slate-100 rounded-lg p-4 mb-4">
-            <p className="text-sm text-slate-700 leading-relaxed">
-              지난 4주간 '미팅 후 후속 조치'가 평균{" "}
-              <span className="font-bold text-rose-700">3.2일</span>이 걸렸습니다. 업계 권장은{" "}
-              <span className="font-bold">24시간 이내</span>입니다.<br />
-              제안 → 계약 전환율도 <span className="font-bold text-rose-700">11% → 7%</span>로 떨어졌으며, 이 둘은 강한 상관관계를 보입니다. <span className="font-bold">'미팅 직후 5분 룰'</span> 도입을 권장드립니다.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3">
-            <Metric label="미팅→후속 평균" value="3.2일" tone="rose" pct={30} target="목표: 1일 이내" />
-            <Metric label="제안 후 7일 내 후속 비율" value="45%" tone="amber" pct={45} target="목표: 90%" />
-            <Metric label="'다음 액션' 입력률" value="82%" tone="amber" pct={82} target="목표: 95%" />
-          </div>
-
-          <hr className="my-4 border-slate-100" />
-
-          <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider mb-3">
-            개선 제안
-          </h3>
-          <ul className="space-y-3 text-sm">
-            <Suggestion title="미팅 후 5분 내 '다음 액션' 강제 입력 룰 도입" desc="미팅 종료 알림과 함께 '다음 액션 입력해주세요' 팝업을 띄웁니다. 가장 큰 개선 효과가 예상됩니다." />
-            <Suggestion title="제안 단계 진입 시 '7일 후 자동 알림' 등록" desc="제안 단계로 변경되는 순간, 7일 뒤 '후속 통화' 액션을 자동으로 일정에 등록합니다." />
-            <Suggestion title="'다음 액션' 미입력 활동에 매주 한 번 알림" desc="금요일 오후, 한 주 동안 '다음 액션'이 비어있는 활동 목록을 슬랙으로 발송합니다." />
-          </ul>
-        </section>
+      <div className="max-w-4xl mx-auto px-8 pt-12 pb-32">
+        <Hero />
+        <Divider />
+        <HistorySection />
+        <Divider />
+        <AnalysisSection />
       </div>
 
+      <StickyCTA onStart={() => setOpenDone(true)} />
+
       <Modal
-        open={openApply}
-        onClose={() => setOpenApply(false)}
+        open={openDone}
+        onClose={() => setOpenDone(false)}
         title="활동에 추가됨"
         width={420}
         footer={
           <button
-            onClick={() => setOpenApply(false)}
+            onClick={() => setOpenDone(false)}
             className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
           >
             확인
           </button>
         }
       >
-        <p className="text-sm text-slate-600">activities 테이블에 '다음 액션'으로 등록되었습니다.</p>
-      </Modal>
-
-      <Modal
-        open={openEdit}
-        onClose={() => setOpenEdit(false)}
-        title="AI 추천 수정"
-        footer={
-          <>
-            <button
-              onClick={() => setOpenEdit(false)}
-              className="px-3 py-1.5 text-sm border border-slate-300 rounded-md hover:bg-slate-50"
-            >
-              취소
-            </button>
-            <button
-              onClick={() => {
-                setOpenEdit(false);
-                setOpenApply(true);
-              }}
-              className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md hover:bg-indigo-700"
-            >
-              수정 적용
-            </button>
-          </>
-        }
-      >
-        <div className="space-y-3 text-sm">
-          <div>
-            <label className="block text-xs text-slate-600 mb-1">액션 종류</label>
-            <select className="w-full px-3 py-2 border border-slate-300 rounded-md">
-              <option>통화</option>
-              <option>메일</option>
-              <option>미팅</option>
-              <option>제안서</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-xs text-slate-600 mb-1">내용</label>
-            <textarea
-              rows={3}
-              defaultValue="후속 통화 — 제안서 검토 의견 확인 및 다음 단계 합의"
-              className="w-full px-3 py-2 border border-slate-300 rounded-md"
-            />
-          </div>
-          <div>
-            <label className="block text-xs text-slate-600 mb-1">마감 일시</label>
-            <input
-              type="datetime-local"
-              defaultValue="2026-04-29T10:00"
-              className="w-full px-3 py-2 border border-slate-300 rounded-md"
-            />
-          </div>
-        </div>
+        <p className="text-sm text-slate-600">
+          activities에 '다음 액션'으로 등록됐습니다. 마감 4시간 전 슬랙으로 알림이 전송됩니다.
+        </p>
       </Modal>
       <Link href="#" className="hidden" />
     </>
   );
 }
 
-function SummaryCard({
-  tone,
+function Divider() {
+  return <div className="my-12 h-px bg-slate-100" />;
+}
+
+function SectionEyebrow({
   label,
-  num,
-  sub,
+  tone = "slate",
 }: {
-  tone: "rose" | "amber" | "slate" | "emerald";
   label: string;
-  num: number;
-  sub: string;
+  tone?: "rose" | "slate" | "emerald";
 }) {
   const cls = {
-    rose: { bg: "bg-rose-50 border-rose-200", title: "text-rose-700", num: "text-rose-700", sub: "text-rose-600" },
-    amber: { bg: "bg-amber-50 border-amber-200", title: "text-amber-800", num: "text-amber-700", sub: "text-amber-700" },
-    slate: { bg: "bg-slate-100 border-slate-200", title: "text-slate-700", num: "text-slate-700", sub: "text-slate-600" },
-    emerald: { bg: "bg-emerald-50 border-emerald-200", title: "text-emerald-700", num: "text-emerald-700", sub: "text-emerald-700" },
+    rose: "text-rose-600",
+    slate: "text-slate-500",
+    emerald: "text-emerald-700",
   }[tone];
   return (
-    <div className={`${cls.bg} border rounded-lg p-4`}>
-      <div className={`text-xs font-medium ${cls.title}`}>{label}</div>
-      <div className={`mt-1 text-2xl font-bold ${cls.num}`}>{num}</div>
-      <div className={`mt-1 text-xs ${cls.sub}`}>{sub}</div>
+    <div className="mb-4">
+      <span className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${cls}`}>
+        {label}
+      </span>
     </div>
   );
 }
 
-function ImmediateRow({
-  color,
-  company,
-  companyHref,
-  contact,
-  statusLabel,
-  statusClass,
-  actionTitle,
-  desc,
-  evidence,
-  onApply,
-  onEdit,
-}: {
-  color: string;
-  company: string;
-  companyHref: string;
-  contact: string;
-  statusLabel: string;
-  statusClass: string;
-  actionTitle: string;
-  desc: string;
-  evidence: string;
-  onApply: () => void;
-  onEdit: () => void;
-}) {
+function Hero() {
   return (
-    <div className="p-4 flex items-start gap-4">
-      <div className={`w-2 h-12 ${color} rounded-full mt-1`}></div>
-      <div className="flex-1">
-        <div className="flex items-center gap-2">
-          <Link href={companyHref} className="font-semibold text-slate-900 hover:underline">
-            {company}
-          </Link>
-          <span className="text-xs text-slate-500">/ {contact}</span>
-          <span className={`stage-pill ${statusClass}`}>{statusLabel}</span>
+    <section>
+      <SectionEyebrow label="우선 처리 액션" tone="rose" />
+
+      <h2 className="text-[34px] leading-[1.2] font-bold text-slate-900 tracking-tight">
+        박지영 팀장 후속 통화 ·{" "}
+        <span className="text-rose-600">응답률 최고 시간대 30분 전</span>
+      </h2>
+
+      <div className="mt-6 grid grid-cols-4 gap-x-6 gap-y-3 pt-5 border-t border-slate-100">
+        <Stat
+          k="기업 · 딜"
+          v={
+            <Link href="/companies/c1" className="hover:underline">
+              (주)다온소프트 · 1.2억
+            </Link>
+          }
+        />
+        <Stat
+          k="상태"
+          v={<span className="text-rose-700 font-semibold">14일 무응답</span>}
+        />
+        <Stat
+          k="위험 진입까지"
+          v={<span className="font-bold tabular-nums">28h 12m</span>}
+        />
+        <Stat
+          k="응답률 윈도우"
+          v={<span className="text-emerald-700 font-semibold">10–11시 (30분 후)</span>}
+        />
+      </div>
+    </section>
+  );
+}
+
+function Stat({ k, v }: { k: string; v: React.ReactNode }) {
+  return (
+    <div>
+      <div className="text-[11px] text-slate-500 mb-0.5">{k}</div>
+      <div className="text-sm text-slate-900">{v}</div>
+    </div>
+  );
+}
+
+const history = [
+  {
+    date: "04-27",
+    day: "월",
+    type: "메일",
+    desc: "견적 리마인드 메일 발송",
+    outcome: "무응답",
+    outcomeTone: "rose" as const,
+  },
+  {
+    date: "04-23",
+    day: "목",
+    type: "미팅",
+    desc: "4월 광고안 검토 미팅 (60분)",
+    outcome: "후속 견적 합의",
+    outcomeTone: "emerald" as const,
+  },
+  {
+    date: "04-15",
+    day: "수",
+    type: "제안서",
+    desc: "1차 제안서 발송 (다온_4월_제안서_v1.pdf)",
+    outcome: "확인 안됨",
+    outcomeTone: "slate" as const,
+  },
+  {
+    date: "04-08",
+    day: "수",
+    type: "메일",
+    desc: "제안서 일정 안내",
+    outcome: "회신 수신",
+    outcomeTone: "emerald" as const,
+  },
+  {
+    date: "04-01",
+    day: "수",
+    type: "통화",
+    desc: "첫 미팅 일정 조율 (20분)",
+    outcome: "4/2 미팅 확정",
+    outcomeTone: "emerald" as const,
+  },
+];
+
+function HistorySection() {
+  return (
+    <section>
+      <SectionEyebrow label="활동 이력" />
+      <ul className="space-y-0">
+        {history.map((h, i) => {
+          const tone = {
+            rose: "text-rose-600",
+            emerald: "text-emerald-700",
+            slate: "text-slate-500",
+          }[h.outcomeTone];
+          return (
+            <li
+              key={i}
+              className="grid grid-cols-[64px_56px_1fr_auto] gap-4 items-baseline py-3 border-b border-slate-100 last:border-b-0"
+            >
+              <div className="text-sm text-slate-500 tabular-nums">
+                {h.date}
+                <span className="text-[10px] text-slate-400 ml-1">({h.day})</span>
+              </div>
+              <div className="text-[11px] text-slate-600 font-medium">{h.type}</div>
+              <div className="text-sm text-slate-800">{h.desc}</div>
+              <div className={`text-xs font-medium ${tone}`}>{h.outcome}</div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+const compares = [
+  {
+    label: "채널",
+    a: { name: "통화", value: 65, color: "bg-emerald-500", textColor: "text-emerald-700" },
+    b: { name: "메일", value: 20, color: "bg-slate-300", textColor: "text-slate-500" },
+    unit: "% 응답률",
+    note: "무응답 7일 이상 컨택 후속 시도 결과",
+  },
+  {
+    label: "시간대",
+    a: { name: "10–11시", value: 65, color: "bg-emerald-500", textColor: "text-emerald-700" },
+    b: { name: "그 외", value: 28, color: "bg-slate-300", textColor: "text-slate-500" },
+    unit: "% 응답률",
+    note: "박지영 팀장 최근 6개월 통화 로그",
+  },
+  {
+    label: "실종 확률",
+    a: { name: "오늘", value: 38, color: "bg-amber-500", textColor: "text-amber-700" },
+    b: { name: "+16일 후", value: 73, color: "bg-rose-500", textColor: "text-rose-700" },
+    unit: "% 자연 실종",
+    note: "현재 액션 보류 시 30일차 예상치",
+  },
+  {
+    label: "응답 경과",
+    a: { name: "산업 평균", value: 50, color: "bg-slate-400", textColor: "text-slate-600" },
+    b: { name: "현재", value: 100, color: "bg-rose-500", textColor: "text-rose-700" },
+    unit: "% (평균 대비)",
+    note: "SaaS 1억대 제안서. 평균 7–10일 → 현재 14일",
+  },
+];
+
+function AnalysisSection() {
+  return (
+    <section>
+      <SectionEyebrow label="추천 근거" tone="emerald" />
+      <h3 className="text-xl font-semibold text-slate-900 mb-1">
+        통화가 메일보다 3.2배 효과적
+      </h3>
+      <p className="text-sm text-slate-600 mb-6">
+        4개 데이터 포인트 비교. 모두 통화 · 지금 시간대를 가리킴.
+      </p>
+
+      <ul className="space-y-5">
+        {compares.map((c) => (
+          <li key={c.label}>
+            <div className="flex items-baseline justify-between mb-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                {c.label}
+              </span>
+              <span className="text-[11px] text-slate-400">{c.note}</span>
+            </div>
+            <CompareBar a={c.a} b={c.b} unit={c.unit} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function CompareBar({
+  a,
+  b,
+  unit,
+}: {
+  a: { name: string; value: number; color: string; textColor: string };
+  b: { name: string; value: number; color: string; textColor: string };
+  unit: string;
+}) {
+  const max = Math.max(a.value, b.value, 100);
+  return (
+    <div className="space-y-1.5">
+      <BarRow item={a} max={max} unit={unit} bold />
+      <BarRow item={b} max={max} unit={unit} />
+    </div>
+  );
+}
+
+function BarRow({
+  item,
+  max,
+  unit,
+  bold,
+}: {
+  item: { name: string; value: number; color: string; textColor: string };
+  max: number;
+  unit: string;
+  bold?: boolean;
+}) {
+  const width = (item.value / max) * 100;
+  const [ref, mounted] = useAnimateInView<HTMLDivElement>();
+  return (
+    <div ref={ref} className="grid grid-cols-[80px_1fr_60px] items-center gap-3 text-sm">
+      <span
+        className={`${item.textColor} ${bold ? "font-semibold" : "font-medium"} truncate`}
+      >
+        {item.name}
+      </span>
+      <div className="h-6 bg-slate-50 rounded-md overflow-hidden">
+        <div
+          className={`${item.color} h-full rounded-md`}
+          style={{
+            width: `${width}%`,
+            transformOrigin: "left center",
+            transform: mounted ? "scaleX(1)" : "scaleX(0)",
+            transition: `transform 0.8s ${EASE}`,
+          }}
+        />
+      </div>
+      <span
+        className={`${item.textColor} ${bold ? "font-bold" : "font-medium"} text-right tabular-nums`}
+        style={{
+          opacity: mounted ? 1 : 0,
+          transition: `opacity 0.4s ease-out 600ms`,
+        }}
+      >
+        {item.value}
+        <span className="text-[10px] text-slate-400 ml-0.5">{unit.replace(/^%\s?/, "")}</span>
+      </span>
+    </div>
+  );
+}
+
+function StickyCTA({ onStart }: { onStart: () => void }) {
+  return (
+    <div className="fixed left-56 right-0 bottom-6 z-40 pointer-events-none flex justify-center px-4">
+      <div className="pointer-events-auto bg-white border border-slate-200 rounded-full shadow-[0_10px_30px_rgba(15,23,42,0.14)] pl-5 pr-2 py-2 flex items-center gap-4">
+        <div className="text-sm">
+          <span className="text-slate-500">박지영 · 1.2억 · </span>
+          <span className="font-semibold text-slate-900">윈도우 30분 후</span>
         </div>
-        <div className="mt-1 text-sm text-slate-700 font-medium">{actionTitle}</div>
-        <div className="mt-1 text-xs text-slate-600">{desc}</div>
-        <div className="mt-2 text-[11px] text-slate-500">근거: {evidence}</div>
-      </div>
-      <div className="flex flex-col gap-1">
         <button
-          onClick={onApply}
-          className="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded-md whitespace-nowrap"
+          onClick={() => alert("캘린더에 10:00 통화 일정 추가 (샘플)")}
+          className="px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-full whitespace-nowrap"
         >
-          활동에 추가
+          10시 예약
         </button>
         <button
-          onClick={onEdit}
-          className="px-3 py-1.5 text-xs border border-slate-300 rounded-md whitespace-nowrap"
+          onClick={onStart}
+          className="px-4 py-2 bg-slate-900 text-white text-sm font-semibold rounded-full hover:bg-slate-800 whitespace-nowrap"
         >
-          수정
+          지금 통화 시작 →
         </button>
       </div>
     </div>
-  );
-}
-
-function Metric({
-  label,
-  value,
-  tone,
-  pct,
-  target,
-}: {
-  label: string;
-  value: string;
-  tone: "rose" | "amber" | "emerald";
-  pct: number;
-  target: string;
-}) {
-  const bar = { rose: "bg-rose-500", amber: "bg-amber-500", emerald: "bg-emerald-500" }[tone];
-  const text = { rose: "text-rose-600", amber: "text-amber-600", emerald: "text-emerald-600" }[tone];
-  return (
-    <div className="border border-slate-200 rounded-lg p-4">
-      <div className="flex items-center justify-between text-xs">
-        <span className="text-slate-600">{label}</span>
-        <span className={`${text} font-bold`}>{value}</span>
-      </div>
-      <div className="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
-        <div className={`h-full ${bar}`} style={{ width: `${pct}%` }} />
-      </div>
-      <div className="mt-1 text-[11px] text-slate-500">{target}</div>
-    </div>
-  );
-}
-
-function Suggestion({ title, desc }: { title: string; desc: string }) {
-  return (
-    <li className="flex items-start gap-3">
-      <span className="text-emerald-500 mt-0.5">●</span>
-      <div>
-        <div className="font-medium text-slate-900">{title}</div>
-        <div className="text-xs text-slate-600 mt-0.5">{desc}</div>
-        <button
-          onClick={() => alert("적용 예정 액션으로 추가됨 (샘플 화면)")}
-          className="mt-1 text-xs text-indigo-600 hover:underline"
-        >
-          → 이 개선 적용하기
-        </button>
-      </div>
-    </li>
   );
 }
