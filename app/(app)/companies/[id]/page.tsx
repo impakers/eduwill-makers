@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { use, useState } from "react";
+import { Fragment, use, useState } from "react";
 import Modal from "@/components/Modal";
 import { CompanyStagePill, DealStagePill } from "@/components/StagePill";
 import {
@@ -10,16 +10,16 @@ import {
   findCompany,
   formatWon,
 } from "@/lib/mock";
+import type { CompanyStatus } from "@/lib/types";
 
-const COMPANY_LABEL: Record<string, string> = {
-  lead: "리드",
-  meeting: "미팅",
-  proposal: "제안",
-  contract: "계약",
-  active: "진행중",
-  done: "완료",
-  fail: "실패",
-};
+const FUNNEL_STAGES: { key: CompanyStatus; label: string }[] = [
+  { key: "lead", label: "리드" },
+  { key: "meeting", label: "미팅" },
+  { key: "proposal", label: "제안" },
+  { key: "contract", label: "계약" },
+  { key: "active", label: "진행중" },
+  { key: "done", label: "완료" },
+];
 
 const ACT_TYPE_LABEL: Record<string, string> = {
   meeting: "미팅",
@@ -41,6 +41,7 @@ export default function CompanyDetailPage({
   const [openDeal, setOpenDeal] = useState(false);
   const [openAct, setOpenAct] = useState(false);
   const [openEditAi, setOpenEditAi] = useState(false);
+  const [status, setStatus] = useState<CompanyStatus>(company?.status ?? "lead");
 
   if (!company) {
     return (
@@ -63,7 +64,7 @@ export default function CompanyDetailPage({
         <div className="flex items-center gap-2 text-sm text-slate-500">
           <Link href="/" className="hover:text-slate-800">대시보드</Link>
           <span>/</span>
-          <Link href="/companies" className="hover:text-slate-800">고객 기업</Link>
+          <Link href="/companies" className="hover:text-slate-800">고객</Link>
           <span>/</span>
           <span className="text-slate-900 font-medium">{company.name}</span>
         </div>
@@ -89,7 +90,7 @@ export default function CompanyDetailPage({
             <div>
               <div className="flex items-center gap-3">
                 <h2 className="text-xl font-bold text-slate-900">{company.name}</h2>
-                <CompanyStagePill status={company.status} risk={company.riskFlag} />
+                <CompanyStagePill status={status} risk={company.riskFlag} />
                 {company.riskFlag && <span className="text-xs text-slate-500">14일 무응답</span>}
               </div>
               <div className="mt-3 grid grid-cols-4 gap-x-8 gap-y-2 text-sm">
@@ -99,19 +100,11 @@ export default function CompanyDetailPage({
                 <Cell label="등록일" value={company.registeredAt} />
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-xs text-slate-500">현재 상태</div>
-              <select
-                className="mt-1 px-3 py-1.5 text-sm border border-slate-300 rounded-md"
-                defaultValue={company.status}
-              >
-                {Object.entries(COMPANY_LABEL).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </div>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-slate-100">
+            <div className="text-xs text-slate-500 mb-3">현재 단계 · 클릭해서 변경</div>
+            <StageFunnel current={status} onChange={setStatus} />
           </div>
 
           <hr className="my-5 border-slate-100" />
@@ -486,6 +479,94 @@ function Cell({ label, value }: { label: string; value: string }) {
     <div>
       <span className="text-slate-500 text-xs">{label}</span>
       <div className="text-slate-800">{value}</div>
+    </div>
+  );
+}
+
+function StageFunnel({
+  current,
+  onChange,
+}: {
+  current: CompanyStatus;
+  onChange: (next: CompanyStatus) => void;
+}) {
+  const isFail = current === "fail";
+  const currentIdx = FUNNEL_STAGES.findIndex((s) => s.key === current);
+
+  return (
+    <div className="flex items-start gap-3">
+      <div className="flex items-start flex-1">
+        {FUNNEL_STAGES.map((stage, i) => {
+          const past = !isFail && i < currentIdx;
+          const active = !isFail && i === currentIdx;
+          const connectorActive = !isFail && i < currentIdx;
+
+          return (
+            <Fragment key={stage.key}>
+              <button
+                type="button"
+                onClick={() => onChange(stage.key)}
+                className="flex flex-col items-center gap-1.5 group focus:outline-none"
+                style={{ minWidth: 56 }}
+              >
+                <span
+                  className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition ${
+                    active
+                      ? "bg-indigo-600 border-indigo-600 text-white shadow-md ring-4 ring-indigo-100"
+                      : past
+                      ? "bg-indigo-600 border-indigo-600 text-white"
+                      : "bg-white border-slate-300 text-slate-400 group-hover:border-indigo-400 group-hover:text-indigo-500"
+                  }`}
+                >
+                  {past ? "✓" : i + 1}
+                </span>
+                <span
+                  className={`text-xs whitespace-nowrap ${
+                    active
+                      ? "font-semibold text-indigo-700"
+                      : past
+                      ? "text-slate-700"
+                      : "text-slate-400"
+                  }`}
+                >
+                  {stage.label}
+                </span>
+              </button>
+              {i < FUNNEL_STAGES.length - 1 && (
+                <div
+                  className={`flex-1 h-[2px] mt-[19px] transition ${
+                    connectorActive ? "bg-indigo-600" : "bg-slate-200"
+                  }`}
+                />
+              )}
+            </Fragment>
+          );
+        })}
+      </div>
+      <div className="w-px self-stretch bg-slate-200 mx-2 mt-1 mb-6" />
+      <button
+        type="button"
+        onClick={() => onChange("fail")}
+        className="flex flex-col items-center gap-1.5 group focus:outline-none"
+        style={{ minWidth: 56 }}
+      >
+        <span
+          className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition ${
+            isFail
+              ? "bg-rose-600 border-rose-600 text-white shadow-md ring-4 ring-rose-100"
+              : "bg-white border-slate-300 text-slate-400 group-hover:border-rose-400 group-hover:text-rose-500"
+          }`}
+        >
+          ✕
+        </span>
+        <span
+          className={`text-xs whitespace-nowrap ${
+            isFail ? "font-semibold text-rose-700" : "text-slate-400"
+          }`}
+        >
+          실패
+        </span>
+      </button>
     </div>
   );
 }

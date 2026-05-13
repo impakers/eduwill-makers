@@ -16,11 +16,11 @@ const monthBars = [
 ];
 
 const upcoming = [
-  { co: "멋쟁이사자처럼", name: "SNS 광고 패키지", amount: "0.8억", due: "D-1", dueTone: "rose", ai: "컨펌 필요", aiTone: "amber" },
-  { co: "(주)한빛소프트", name: "3개월 SNS 광고", amount: "1.2억", due: "D-3", dueTone: "rose", ai: "▼ 위험", aiTone: "rose" },
-  { co: "제로카페", name: "콘텐츠 마케팅", amount: "0.6억", due: "D-7", dueTone: "amber", ai: "▲ 양호", aiTone: "emerald" },
-  { co: "쿠팡브랜드솔루션", name: "통합 캠페인", amount: "4.5억", due: "D-14", dueTone: "slate", ai: "▲ 매우 양호", aiTone: "emerald" },
-  { co: "텀블벅스튜디오", name: "퍼포먼스 마케팅", amount: "1.1억", due: "D-21", dueTone: "slate", ai: "— 보통", aiTone: "amber" },
+  { co: "청솔스쿨", name: "SNS 광고 패키지", amount: "0.8억", due: "D-1", dueTone: "rose", ai: "컨펌 필요", aiTone: "amber" },
+  { co: "(주)다온소프트", name: "3개월 SNS 광고", amount: "1.2억", due: "D-3", dueTone: "rose", ai: "▼ 위험", aiTone: "rose" },
+  { co: "그루카페", name: "콘텐츠 마케팅", amount: "0.6억", due: "D-7", dueTone: "amber", ai: "▲ 양호", aiTone: "emerald" },
+  { co: "블루마켓브랜드", name: "통합 캠페인", amount: "4.5억", due: "D-14", dueTone: "slate", ai: "▲ 매우 양호", aiTone: "emerald" },
+  { co: "별빛스튜디오", name: "퍼포먼스 마케팅", amount: "1.1억", due: "D-21", dueTone: "slate", ai: "— 보통", aiTone: "amber" },
 ];
 
 const industries = [
@@ -38,7 +38,6 @@ export default function RevenuePage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">매출 분석</h1>
-          <p className="text-xs text-slate-500">AI가 매출 패턴을 분석해 위험 신호와 기회를 알려드립니다.</p>
         </div>
         <div className="flex items-center gap-2">
           <select className="px-3 py-1.5 text-sm border border-slate-300 rounded-md">
@@ -78,15 +77,15 @@ export default function RevenuePage() {
             <div className="bg-rose-50 border border-rose-200 rounded-lg p-3">
               <div className="text-xs font-semibold text-rose-700 mb-1">위험 신호 2개</div>
               <ul className="text-xs text-slate-700 space-y-1">
-                <li>· (주)한빛소프트 1.2억 — 14일 무응답</li>
-                <li>· 해리포터에듀 0.8억 — 3주 후속 없음</li>
+                <li>· (주)다온소프트 1.2억 — 14일 무응답</li>
+                <li>· 위저드에듀 0.8억 — 3주 후속 없음</li>
               </ul>
             </div>
             <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
               <div className="text-xs font-semibold text-emerald-700 mb-1">기회 2개</div>
               <ul className="text-xs text-slate-700 space-y-1">
-                <li>· 쿠팡브랜드솔루션 — 추가 패키지 가능성</li>
-                <li>· 노을북스 — 갱신 시점 임박 (계약 종료 22일 후)</li>
+                <li>· 블루마켓브랜드 — 추가 패키지 가능성</li>
+                <li>· 갈매기북스 — 갱신 시점 임박 (계약 종료 22일 후)</li>
               </ul>
             </div>
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
@@ -246,7 +245,7 @@ export default function RevenuePage() {
               <div className="flex-1">
                 <div className="font-medium text-slate-900">계약 종료 임박 기업 3곳에 갱신 제안</div>
                 <div className="text-xs text-slate-600 mt-0.5">
-                  노을북스(D-22) · 한진샐러드(D-31) · 제로카페(D-45) · 갱신 성공 시 약 2.5억 예상
+                  갈매기북스(D-22) · 푸른샐러드(D-31) · 그루카페(D-45) · 갱신 성공 시 약 2.5억 예상
                 </div>
               </div>
               <button

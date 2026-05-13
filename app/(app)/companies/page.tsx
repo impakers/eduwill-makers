@@ -13,8 +13,7 @@ export default function CompaniesPage() {
     <>
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-semibold text-slate-900">고객 기업</h1>
-          <p className="text-xs text-slate-500">거래 중이거나 거래 가능성이 있는 모든 기업입니다.</p>
+          <h1 className="text-lg font-semibold text-slate-900">고객</h1>
         </div>
         <button
           onClick={() => setOpenNew(true)}
@@ -106,14 +105,14 @@ export default function CompaniesPage() {
             </tbody>
           </table>
           <div className="px-4 py-3 text-xs text-slate-500 border-t border-slate-100 flex justify-between items-center">
-            <span>총 84개 중 1~10 표시</span>
+            <span>총 84개 중 1~20 표시</span>
             <div className="flex gap-1">
               <button className="px-2 py-1 border border-slate-300 rounded">◀</button>
               <button className="px-2 py-1 border border-slate-300 rounded bg-indigo-600 text-white">1</button>
               <button className="px-2 py-1 border border-slate-300 rounded">2</button>
               <button className="px-2 py-1 border border-slate-300 rounded">3</button>
-              <button className="px-2 py-1 border border-slate-300 rounded">…</button>
-              <button className="px-2 py-1 border border-slate-300 rounded">9</button>
+              <button className="px-2 py-1 border border-slate-300 rounded">4</button>
+              <button className="px-2 py-1 border border-slate-300 rounded">5</button>
               <button className="px-2 py-1 border border-slate-300 rounded">▶</button>
             </div>
           </div>

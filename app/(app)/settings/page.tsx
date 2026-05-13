@@ -8,8 +8,6 @@ export default function SettingsPage() {
   const [openInvite, setOpenInvite] = useState(false);
   const [domainOn, setDomainOn] = useState(true);
   const [rlsOn, setRlsOn] = useState(true);
-  const [aiAuto, setAiAuto] = useState(true);
-  const [backupAuto, setBackupAuto] = useState(true);
 
   return (
     <>
@@ -18,7 +16,7 @@ export default function SettingsPage() {
       </header>
 
       <div className="p-8 grid grid-cols-4 gap-6">
-        <aside className="col-span-1">
+        <aside className="col-span-1 sticky top-8 self-start">
           <ul className="bg-white border border-slate-200 rounded-lg overflow-hidden text-sm">
             <li>
               <a href="#workspace" className="block px-4 py-2.5 bg-indigo-50 text-indigo-700 font-medium border-l-2 border-indigo-600">
@@ -27,9 +25,6 @@ export default function SettingsPage() {
             </li>
             <li><a href="#members" className="block px-4 py-2.5 hover:bg-slate-50">팀 멤버</a></li>
             <li><a href="#auth" className="block px-4 py-2.5 hover:bg-slate-50">인증·도메인</a></li>
-            <li><a href="#ai" className="block px-4 py-2.5 hover:bg-slate-50">AI 설정</a></li>
-            <li><a href="#backup" className="block px-4 py-2.5 hover:bg-slate-50">백업</a></li>
-            <li><a href="#billing" className="block px-4 py-2.5 hover:bg-slate-50">요금제</a></li>
           </ul>
         </aside>
 
@@ -136,84 +131,6 @@ export default function SettingsPage() {
             </div>
           </section>
 
-          <section id="ai" className="bg-white border border-slate-200 rounded-xl p-6">
-            <h2 className="text-sm font-bold text-slate-900 mb-4">AI 설정</h2>
-            <div className="space-y-3 text-sm">
-              <div>
-                <label className="block text-xs text-slate-600 mb-1">AI 모델</label>
-                <select className="w-full max-w-md px-3 py-2 border border-slate-300 rounded-md">
-                  <option>Claude Haiku (저비용 · 권장)</option>
-                  <option>Claude Sonnet (균형)</option>
-                  <option>Claude Opus (고품질)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs text-slate-600 mb-1">Anthropic API 키</label>
-                <input
-                  type="password"
-                  defaultValue="sk-ant-············1234"
-                  className="w-full max-w-md px-3 py-2 border border-slate-300 rounded-md font-mono text-xs"
-                />
-                <div className="text-[11px] text-slate-500 mt-1">
-                  환경변수로 관리됩니다. 코드에 직접 노출되지 않습니다.
-                </div>
-              </div>
-              <hr className="border-slate-100" />
-              <ToggleRow
-                title="대시보드 '우선 연락 추천' 자동 새로고침"
-                desc="매일 오전 8시 자동 분석합니다."
-                on={aiAuto}
-                onChange={setAiAuto}
-              />
-              <div className="bg-amber-50 border border-amber-200 rounded p-3 text-xs text-slate-700">
-                <span className="font-semibold text-amber-900">이번 달 AI 사용량</span>{" "}
-                <span className="font-bold">$3.42 / $20.00</span> (월 한도)
-              </div>
-            </div>
-          </section>
-
-          <section id="backup" className="bg-white border border-slate-200 rounded-xl p-6">
-            <h2 className="text-sm font-bold text-slate-900 mb-4">백업</h2>
-            <div className="space-y-3 text-sm">
-              <ToggleRow
-                title="자동 주간 백업"
-                desc="매주 금요일 18시, CSV 다운로드 링크를 발송해드립니다."
-                on={backupAuto}
-                onChange={setBackupAuto}
-              />
-              <div className="flex gap-2">
-                <button
-                  onClick={() => alert("백업 다운로드 (샘플)")}
-                  className="px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50"
-                >
-                  지금 백업 받기
-                </button>
-                <button
-                  onClick={() => alert("과거 백업 목록 (샘플)")}
-                  className="px-3 py-2 text-sm border border-slate-300 rounded-md hover:bg-slate-50"
-                >
-                  과거 백업 보기
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <section id="billing" className="bg-white border border-slate-200 rounded-xl p-6">
-            <h2 className="text-sm font-bold text-slate-900 mb-4">요금제</h2>
-            <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4 text-sm">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-bold text-indigo-900">Free 플랜</div>
-                  <div className="text-xs text-indigo-700 mt-1">
-                    강의 학습용입니다. 사용자 5명 / Supabase Free 한도 내에서 이용 가능합니다.
-                  </div>
-                </div>
-                <button className="px-3 py-1.5 text-sm bg-indigo-600 text-white rounded-md">
-                  Pro 업그레이드
-                </button>
-              </div>
-            </div>
-          </section>
         </div>
       </div>
 

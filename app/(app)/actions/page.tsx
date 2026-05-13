@@ -13,9 +13,6 @@ export default function ActionsPage() {
       <header className="bg-white border-b border-slate-200 px-8 py-3 flex items-center justify-between">
         <div>
           <h1 className="text-lg font-semibold text-slate-900">Next Action</h1>
-          <p className="text-xs text-slate-500">
-            AI가 모든 기업·딜·활동 데이터를 분석해 '지금 무엇을 해야 하는지'를 추천합니다.
-          </p>
         </div>
         <button
           onClick={() => alert("AI 재분석 중... (샘플 화면)")}
@@ -44,7 +41,7 @@ export default function ActionsPage() {
           <div className="divide-y divide-slate-100">
             <ImmediateRow
               color="bg-rose-500"
-              company="(주)한빛소프트"
+              company="(주)다온소프트"
               companyHref="/companies/c1"
               contact="박지영 마케팅팀장"
               statusLabel="위험"
@@ -57,7 +54,7 @@ export default function ActionsPage() {
             />
             <ImmediateRow
               color="bg-amber-500"
-              company="멋쟁이사자처럼"
+              company="청솔스쿨"
               companyHref="/companies/c3"
               contact="이수영 그로스 매니저"
               statusLabel="제안"
@@ -70,7 +67,7 @@ export default function ActionsPage() {
             />
             <ImmediateRow
               color="bg-amber-500"
-              company="쿠팡브랜드솔루션"
+              company="블루마켓브랜드"
               companyHref="/companies/c2"
               contact="김민수 디지털팀장"
               statusLabel="진행중"
@@ -90,10 +87,10 @@ export default function ActionsPage() {
           </div>
           <div className="divide-y divide-slate-100">
             {[
-              ["텀블벅스튜디오", "정한솔", "미팅 후 회의록 송부 — 2일째 미발송"],
-              ["한진샐러드", "장유진", "신규 리드 — 첫 미팅 일정 제안 (어제 등록)"],
-              ["제로카페", "윤소희", "계약서 송부 — 5일째 대기"],
-              ["노을북스", "최지훈", "추가 패키지 제안 — 이전 계약 종료 임박"],
+              ["별빛스튜디오", "정한솔", "미팅 후 회의록 송부 — 2일째 미발송"],
+              ["푸른샐러드", "장유진", "신규 리드 — 첫 미팅 일정 제안 (어제 등록)"],
+              ["그루카페", "윤소희", "계약서 송부 — 5일째 대기"],
+              ["갈매기북스", "최지훈", "추가 패키지 제안 — 이전 계약 종료 임박"],
             ].map(([co, ct, desc]) => (
               <div key={co} className="px-5 py-3 text-sm flex items-center justify-between">
                 <div>

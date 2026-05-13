@@ -85,15 +85,15 @@ export default function WeeklyReportPreview({
           <tbody className="divide-y divide-slate-100">
             <tr>
               <td className="px-3 py-2 w-20 text-[11px] text-emerald-700 font-medium align-top">신규 계약</td>
-              <td className="px-3 py-2 text-slate-700">쿠팡브랜드솔루션 4.5억 (3개월 통합 캠페인)</td>
+              <td className="px-3 py-2 text-slate-700">블루마켓브랜드 4.5억 (3개월 통합 캠페인)</td>
             </tr>
             <tr>
               <td className="px-3 py-2 text-[11px] text-rose-700 font-medium align-top">위험 추가</td>
-              <td className="px-3 py-2 text-slate-700">(주)한빛소프트 — 14일 무응답으로 위험 등급 진입</td>
+              <td className="px-3 py-2 text-slate-700">(주)다온소프트 — 14일 무응답으로 위험 등급 진입</td>
             </tr>
             <tr>
               <td className="px-3 py-2 text-[11px] text-amber-700 font-medium align-top">단계 변경</td>
-              <td className="px-3 py-2 text-slate-700">멋쟁이사자처럼 미팅 → 제안</td>
+              <td className="px-3 py-2 text-slate-700">청솔스쿨 미팅 → 제안</td>
             </tr>
           </tbody>
         </table>
@@ -104,8 +104,8 @@ export default function WeeklyReportPreview({
           다음 주 우선 액션
         </h3>
         <ol className="text-sm text-slate-700 space-y-1.5 list-decimal list-inside">
-          <li>위험 기업 5곳 우선 접촉 (한빛 / 해리포터에듀 외 3곳)</li>
-          <li>마감 임박 딜 3건 점검 (쿠팡 중간보고 / 멋사 컨펌 / 한빛 후속)</li>
+          <li>위험 기업 5곳 우선 접촉 (다온 / 위저드에듀 외 3곳)</li>
+          <li>마감 임박 딜 3건 점검 (블루마켓 중간보고 / 청솔 컨펌 / 다온 후속)</li>
           <li>4월 신규 리드 5곳 첫 미팅 제안</li>
         </ol>
       </section>

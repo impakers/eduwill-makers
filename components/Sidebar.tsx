@@ -17,7 +17,7 @@ const top: NavItem[] = [
 ];
 
 const data: NavItem[] = [
-  { href: "/companies", label: "고객 기업", matchPrefix: "/companies" },
+  { href: "/companies", label: "고객", matchPrefix: "/companies" },
   { href: "/deals", label: "딜" },
   { href: "/activities", label: "활동" },
 ];
@@ -71,18 +71,12 @@ export default function Sidebar() {
       <div className="px-5 py-3 border-t border-slate-800 text-xs">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-indigo-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
-            박
+            명
           </div>
           <div className="flex-1 min-w-0">
-            <div className="font-medium text-slate-200">박영업</div>
-            <div className="text-slate-500 truncate">park@makers.co</div>
+            <div className="font-medium text-slate-200">명시연</div>
+            <div className="text-slate-500 truncate">myeong@makers.co</div>
           </div>
-          <Link
-            href="/login"
-            className="text-[11px] text-slate-400 hover:text-slate-200"
-          >
-            로그아웃
-          </Link>
         </div>
       </div>
     </aside>
