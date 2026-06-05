@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Makers CRM<br>사내 업무 자동화 ERP 샘플
 
-## Getting Started
+> 에듀윌 × 임패커스 · 비개발자 바이브코딩 강의 부가자료
+>
+> 강의에서 함께 만드는 **Makers CRM**의 완성형 샘플 코드입니다.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 1. 이 샘플이 무엇인가요
+
+가상의 5인 디지털 마케팅 대행사 **Makers**가, 매주 월요일 아침 한 화면에서 영업 현황을 점검하고 **오늘 처리할 일**을 받는 사내 관리 프로그램(CRM)입니다. 강의 1~12차시를 모두 따라오면 직접 만들게 되는 결과물과 같으며, 이 자료는 그 **완성본**입니다.
+
+- 강의를 따라가다 막혔을 때, 정답지처럼 비교해 볼 수 있습니다.
+- 처음부터 만들 엄두가 안 날 때, 이 샘플을 받아 본인 업무에 맞게 고쳐 쓸 수 있습니다.
+- 화면·데이터·동작이 어떻게 연결되는지 눈으로 보고 뜯어 보는 용도입니다.
+
+> 이 샘플은 정답이 아니라 출발점입니다. 그대로 쓰기보다, 본인 업무에 맞게 바꿔 보는 연습을 권합니다. 프롬프트 작성 요령은 부가자료 **특화 프롬프트집(P1~P26)** 을 함께 참고하세요.
+
+지금 화면에 보이는 회사 이름과 매출 숫자는 모두 **예시용 가짜 데이터**입니다. 실제 우리 회사 데이터를 연결하는 방법은 강의 5차시에서 배웁니다.
+
+---
+
+## 2. 내 컴퓨터에서 실행하기
+
+개발 경험이 전혀 없어도, 아래 순서를 그대로 따라 하시면 됩니다. 가입·결제·추가 설정 없이 실행됩니다.
+
+### 1단계 — Node.js 설치하기
+
+이 샘플을 실행하려면 **Node.js**라는 프로그램이 먼저 필요합니다. (강의 2차시에서 이미 설치했다면 이 단계는 건너뛰세요.)
+
+1. 인터넷 브라우저에서 **nodejs.org** 에 접속합니다.
+2. **LTS** 라고 적힌 버튼을 눌러 설치 파일을 내려받습니다.
+3. 내려받은 파일을 두 번 눌러 실행하고, 안내가 나오면 계속 "다음"을 눌러 설치합니다.
+
+### 2단계 — 샘플 코드 내려받기
+
+1. 인터넷 브라우저에서 **github.com/impakers/makers-web** 에 접속합니다.
+2. 초록색 **Code** 버튼을 누르고 **Download ZIP** 을 눌러 압축 파일을 받습니다.
+3. 받은 ZIP 파일의 압축을 풉니다. `makers-web` 이라는 폴더가 생깁니다.
+
+### 3단계 — VS Code에서 폴더 열기
+
+VS Code는 코드를 다루는 프로그램입니다. (강의 2차시에서 설치합니다. 없다면 먼저 설치하세요.)
+
+1. VS Code를 켜고, 상단 메뉴에서 **파일 → 폴더 열기** 를 누릅니다.
+2. 2단계에서 압축을 푼 `makers-web` 폴더를 선택해 엽니다.
+
+### 4단계 — 터미널 열기
+
+터미널은 컴퓨터에 명령을 입력하는 작은 입력창입니다.
+
+- VS Code 상단 메뉴에서 **터미널 → 새 터미널** 을 누릅니다.
+- 화면 아래쪽에 입력창이 나타나면 준비된 것입니다. (열어 둔 `makers-web` 폴더 안에서 명령이 실행됩니다.)
+
+### 5단계 — 명령어 두 줄 입력하기
+
+터미널에 아래 명령을 **한 줄씩** 입력하고 각각 Enter를 누릅니다.
+
+```
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> 화면을 만드는 데 필요한 부품들을 내려받습니다. 처음 한 번만 하면 되고, 1~2분쯤 걸립니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> 샘플을 실행합니다.
 
-## Learn More
+### 6단계 — 브라우저에서 열기
 
-To learn more about Next.js, take a look at the following resources:
+실행되면 터미널에 `http://localhost:3000` 같은 주소가 나타납니다. 그 주소를 인터넷 브라우저 주소창에 입력해 엽니다. 화면이 보이면 성공입니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> **끄는 법**: 터미널에서 키보드 **Ctrl + C** 를 누릅니다. 다시 켜려면 `npm run dev` 만 한 번 더 입력하면 됩니다.
+>
+> 이 샘플은 **데스크탑(PC) 화면 기준**으로 만들어졌습니다. (모바일은 지원하지 않습니다.)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 3. 페이지 리스트
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+이 샘플에 들어 있는 화면 목록입니다. 어떤 화면을 바꾸고 싶다면, 옆에 적힌 파일 이름을 AI에게 알려 주고 수정을 맡기면 됩니다.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| 화면 | 무엇을 보여주나 | 파일 |
+|---|---|---|
+| 대시보드 (`/`) | 오늘 처리할 일 + AI 인사이트 + 핵심 지표 | `app/(app)/page.tsx` |
+| Next Action (`/actions`) | 먼저 할 일·이번 주 할 일, 패턴 분석 | `app/(app)/actions/page.tsx` |
+| 매출 분석 (`/revenue`) | AI 매출 인사이트 + 지표 + 월별 그래프 | `app/(app)/revenue/page.tsx` |
+| 고객 기업 (`/companies`) | 검색·필터 + 목록 | `app/(app)/companies/page.tsx` |
+| 기업 상세 (`/companies/[id]`) | 기업 정보 + 다음 액션 + 활동 이력 | `app/(app)/companies/[id]/page.tsx` |
+| 딜 (`/deals`) | 단계별 보드 | `app/(app)/deals/page.tsx` |
+| 활동 (`/activities`) | 날짜별 활동 기록 | `app/(app)/activities/page.tsx` |
+| 주간 리포트 (`/reports`) | 보고서 미리보기 + 발송 설정 | `app/(app)/reports/page.tsx` |
+| 설정 (`/settings`) | 워크스페이스·멤버·인증 설정 | `app/(app)/settings/page.tsx` |
+| 로그인·회원가입 | 로그인·가입 화면 | `app/login`, `app/signup` |
+
+공통으로 쓰이는 부분:
+
+| 무엇 | 파일 |
+|---|---|
+| 왼쪽 메뉴·전체 틀 | `components/AppShell.tsx`, `components/Sidebar.tsx` |
+| 상태 배지·활동 배지 | `components/StagePill.tsx`, `components/ActivityPill.tsx` |
+| 색·글꼴 등 디자인 | `app/globals.css` |
+
+---
+
+## 4. 데이터 구조 한눈에
+
+화면에 보이는 모든 정보는 아래 3가지 묶음에서 나옵니다. (강의 4·5차시에서 다루는 내용입니다.)
+
+| 묶음 | 담는 것 |
+|---|---|
+| 고객 기업 | 거래처 회사와 담당자, 현재 영업 단계 |
+| 거래 | 진행 중인 프로젝트와 금액 |
+| 활동 | 미팅·통화·메일 등 접점 기록 |
+
+- 모든 화면은 **고객 기업**에서 출발합니다.
+- **거래**는 매출 숫자의 재료가 되고, **활동**은 "다음에 할 일"의 재료가 됩니다.
+
+---
+
+## 5. 자주 바꾸는 것 10가지
+
+각 항목마다 **어디를 고치는지** 와, 함께 쓰면 좋은 **프롬프트 번호(특화 프롬프트집)** 를 적어 두었습니다.
+
+| # | 바꾸고 싶은 것 | 어디를 | 프롬프트 |
+|---|---|---|---|
+| 1 | 회사 이름·로고 | `components/Sidebar.tsx` | — |
+| 2 | 메뉴 추가·삭제·순서 | `components/Sidebar.tsx` | P2 |
+| 3 | 예시 데이터(회사·거래·활동) | `lib/mock.ts` | P6 |
+| 4 | 핵심 지표 카드 항목 | `app/(app)/page.tsx` | P13 |
+| 5 | 색상·글꼴 테마 | `app/globals.css` | — |
+| 6 | 영업 단계 종류 | `lib/types.ts` + `components/StagePill.tsx` | P7 |
+| 7 | 목록 표의 칸(컬럼) | `app/(app)/companies/page.tsx` | P8 |
+| 8 | 새 페이지(메뉴) 추가 | `app/(app)/새폴더/page.tsx` + 메뉴 | P2 · P15 |
+| 9 | 화면 문구·이름표 | 해당 `page.tsx` | — |
+| 10 | 예시 데이터 → 실제 데이터 | 아래 6번 참고 | P4 · P5 · P6 |
+
+> 직접 코드를 고치기보다, "이 파일에서 [무엇]을 [어떻게] 바꿔 줘"라고 AI에게 맡기는 방식을 권합니다.
+
+---
+
+## 6. 예시 데이터를 실제 데이터로 바꾸기
+
+지금은 미리 넣어 둔 예시 데이터가 보입니다. 실제 우리 회사 데이터로 바꾸는 순서입니다.
+
+1. 강의 5차시대로 Supabase에 데이터 보관소를 만듭니다.
+2. **P4** 로 고객 기업·거래·활동 표를 만들고, **P6** 으로 예시 데이터를 채웁니다.
+3. 화면이 예시 데이터 대신 Supabase에서 데이터를 불러오게 바꿉니다. ("고객 목록 화면이 Supabase에서 데이터를 불러오게 바꿔 줘" — **P8** 응용)
+4. AI 기능·키 관리는 **P17 · P18 · P19**, 인터넷 공개·로그인은 **P20~P23** 을 참고합니다.
+
+전체 흐름을 먼저 그려 보고 싶다면 부가자료 **데이터 파이프라인 설계 템플릿**을 사용하세요.
+
+---
+
+## 7. 내 업종으로 바꿔 쓰기
+
+3가지 묶음의 "의미"만 본인 업종으로 바꾸면, 화면은 거의 그대로 다시 쓸 수 있습니다.
+
+| 이 샘플 (마케팅 대행사) | 학원 | 제조 수주 관리 |
+|---|---|---|
+| 고객 기업 | 학생·학부모 | 거래처 |
+| 거래 | 수강 등록·결제 | 수주·발주 |
+| 활동 | 상담·출결 기록 | 납기·품질 이력 |
+| 핵심 지표 (매출·전환율) | 등록률·재등록률 | 수주액·납기 준수율 |
+
+바꾸는 순서: **P1(PROJECT.md)** 으로 내 업종을 정의 → 위 표처럼 의미를 바꾸기 → **P7** 으로 항목 조정 → 화면 문구만 바꾸면 됩니다.
+
+---
+
+## 8. 막혔을 때 / 자주 나는 오류
+
+| 증상 | 확인할 것 |
+|---|---|
+| `npm install` 에서 오류 | Node.js가 설치돼 있는지 확인합니다 (2-1단계) |
+| 명령은 됐는데 화면이 안 뜸 | 터미널에 나온 주소(보통 `http://localhost:3000`)로 접속했는지 확인합니다 |
+| "포트가 사용 중" 메시지 | 이전 실행을 Ctrl+C로 끄거나, 안내되는 다른 주소로 접속합니다 |
+| 화면은 뜨는데 데이터가 이상함 | 이 샘플은 예시(가짜) 데이터입니다. 실제 데이터는 6번(Supabase 연결) 이후에 보입니다 |
+
+해결이 막히면, 터미널의 빨간 오류 메시지를 통째로 복사해 **P24** 형식으로 AI에게 물어보세요.
+
+---
+
+## 9. 라이선스 · 출처
+
+에듀윌 × 임패커스 **비개발자 바이브코딩** 강의의 학습용 샘플입니다. 수강생의 학습·실습 목적으로 자유롭게 복제·수정해 사용하실 수 있습니다.
