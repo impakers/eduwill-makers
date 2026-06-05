@@ -34,16 +34,16 @@
 
 ### 2단계: 샘플 코드 내려받기
 
-1. 인터넷 브라우저에서 **github.com/impakers/makers-web** 에 접속합니다.
+1. 인터넷 브라우저에서 **github.com/impakers/eduwill-makers** 에 접속합니다.
 2. 초록색 **Code** 버튼을 누르고 **Download ZIP** 을 눌러 압축 파일을 받습니다.
-3. 받은 ZIP 파일의 압축을 풉니다. `makers-web` 이라는 폴더가 생깁니다.
+3. 받은 ZIP 파일의 압축을 풉니다. `eduwill-makers-main` 이라는 폴더가 생깁니다.
 
 ### 3단계: VS Code에서 폴더 열기
 
 VS Code는 코드를 다루는 프로그램입니다. (강의 2차시에서 설치합니다. 없다면 먼저 설치하세요.)
 
 1. VS Code를 켜고, 상단 메뉴에서 **파일 → 폴더 열기** 를 누릅니다.
-2. 2단계에서 압축을 푼 `makers-web` 폴더를 선택해 엽니다.
+2. 2단계에서 압축을 푼 `eduwill-makers-main` 폴더를 선택해 엽니다.
 
 ### 4단계: 터미널 열기
 
